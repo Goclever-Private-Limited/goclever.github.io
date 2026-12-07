@@ -1,0 +1,67 @@
+---
+import { portfolio } from "../data/site";
+
+const filters = [
+  { label: "All", value: "*" },
+  { label: "Only App", value: ".filter-app" },
+  { label: "Only Web", value: ".filter-web" },
+  { label: "Both App + Web", value: ".filter-card" },
+];
+---
+
+<section id="portfolio" class="portfolio">
+  <div class="container" data-aos="fade-up">
+    <div class="section-header">
+      <h2>Our Portfolio</h2>
+      <p>Glimpses of the products and platforms we have built</p>
+    </div>
+
+    <div class="row" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-lg-12 d-flex justify-content-center">
+        <ul id="portfolio-flters">
+          {filters.map((filter, i) => (
+            <li data-filter={filter.value} class:list={{ "filter-active": i === 0 }}>{filter.label}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="200">
+      {portfolio.map((item) => (
+        <div class={`col-lg-4 col-md-6 portfolio-item filter-${item.filter}`}>
+          <img
+            src={`/assets/img/portfolio/${item.image}.webp`}
+            width={item.width}
+            height={item.height}
+            class="img-fluid"
+            alt={item.alt}
+            loading="lazy"
+          />
+          <div class="portfolio-info">
+            <h4>{item.title}</h4>
+            <p>{item.type}</p>
+            <a
+              href={`/assets/img/portfolio/${item.image}.webp`}
+              data-gallery="portfolioGallery"
+              class="portfolio-lightbox preview-link"
+              title={item.title}
+              aria-label={`Preview ${item.title}`}
+            >
+              <i class="bi bi-plus-lg"></i>
+            </a>
+            <a
+              href={item.url}
+              class="details-link"
+              title="More details"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit ${item.title}`}
+            >
+              <i class="bi bi-link-45deg"></i>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

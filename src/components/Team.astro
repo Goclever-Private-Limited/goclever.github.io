@@ -1,0 +1,33 @@
+---
+import { team } from "../data/site";
+---
+
+<section id="team">
+  <div class="container" data-aos="fade-up">
+    <div class="section-header">
+      <h2>Our Team</h2>
+    </div>
+    <div class="row">
+      {team.map((member) => (
+        <div class="col-lg-3 col-md-6">
+          <div class="member">
+            <div class="pic">
+              <img src={`/assets/img/team/${member.image}`} height="300" alt={member.name} loading="lazy" />
+            </div>
+            <div class="details">
+              <h4>{member.name}</h4>
+              <span>{member.role}</span>
+              {member.linkedin && (
+                <div class="social">
+                  <a href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`}>
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

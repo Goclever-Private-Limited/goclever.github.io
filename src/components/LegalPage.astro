@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import type { LegalDocument } from "../data/legal";
+
+interface Props {
+  doc: LegalDocument;
+}
+const { doc } = Astro.props;
+const ids = doc.sections.map((_, i) => `section-${i + 1}`);
+---
+
+<Base title={`${doc.title} — Go Clever Pvt Ltd`} description={doc.summary}>
+  <Header home={false} />
+
+  <section class="legal-banner">
+    <div class="container">
+      <h1>{doc.title}</h1>
+      <p>{doc.summary}</p>
+      <small>Last updated: {doc.updated}</small>
+    </div>
+  </section>
+
+  <main class="legal">
+    <div class="container">
+      <div class="row gy-4">
+        <aside class="col-lg-3 d-none d-lg-block">
+          <nav class="legal-toc" aria-label="On this page">
+            <h2>Contents</h2>
+            <ol>
+              {doc.sections.map((section, i) => (
+                <li><a href={`#${ids[i]}`}>{section.heading}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+
+        <article class="col-lg-9 legal-body">
+          {doc.sections.map((section, i) => (
+            <section id={ids[i]}>
+              <h2><span>{i + 1}.</span> {section.heading}</h2>
+              {section.paragraphs?.map((text) => <p>{text}</p>)}
+              {section.items && (
+                <ul>
+                  {section.items.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+            </section>
+          ))}
+          <p class="mt-5"><a href="/">&larr; Back to home</a></p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .legal-banner {
+    padding: 70px 0 50px;
+    color: #fff;
+    background: linear-gradient(135deg, #0c2e8a 0%, #50d8af 140%);
+  }
+  .legal-banner h1 {
+    margin-bottom: 12px;
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 700;
+  }
+  .legal-banner p {
+    max-width: 720px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    opacity: 0.95;
+  }
+  .legal-banner small {
+    opacity: 0.85;
+  }
+  .legal {
+    padding: 50px 0 70px;
+  }
+  .legal-toc {
+    position: sticky;
+    top: 100px;
+    padding: 24px;
+    background: #f7faf9;
+    border-left: 4px solid #50d8af;
+  }
+  .legal-toc h2 {
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0c2e8a;
+  }
+  .legal-toc ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .legal-toc li {
+    margin-bottom: 8px;
+  }
+  .legal-toc a {
+    color: #444;
+  }
+  .legal-toc a:hover {
+    color: #50d8af;
+  }
+  .legal-body section {
+    margin-bottom: 36px;
+    scroll-margin-top: 100px;
+  }
+  .legal-body h2 {
+    margin-bottom: 14px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0c2e8a;
+  }
+  .legal-body h2 span {
+    color: #50d8af;
+  }
+  .legal-body p,
+  .legal-body li {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .legal-body p {
+    margin-bottom: 14px;
+  }
+  .legal-body ul {
+    padding-left: 22px;
+  }
+</style>

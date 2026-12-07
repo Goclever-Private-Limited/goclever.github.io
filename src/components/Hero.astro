@@ -1,0 +1,21 @@
+---
+import { heroSlides } from "../data/site";
+---
+
+<section id="hero">
+  <div class="hero-content" data-aos="fade-up">
+    <h2>Digital products<br /><span>India can rely on<br /></span>every day</h2>
+    <div>
+      <a href="#mission" class="btn-get-started scrollto">Our Mission</a>
+      <a href="#portfolio" class="btn-projects scrollto">Our Products</a>
+    </div>
+  </div>
+
+  <div class="hero-slider swiper swiper-fade">
+    <div class="swiper-wrapper">
+      {heroSlides.map((slide) => (
+        <div class="swiper-slide" style={`background-image: url(/assets/img/home-carousel/${slide}.webp)`}></div>
+      ))}
+    </div>
+  </div>
+</section>

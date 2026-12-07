@@ -1,0 +1,22 @@
+---
+import { aboutPoints } from "../data/site";
+---
+
+<section id="about">
+  <div class="container" data-aos="fade-up">
+    <div class="row">
+      <div class="col-lg-6 about-img">
+        <img src="/assets/img/about-img-new.webp" alt="Go Clever Pvt Ltd" loading="lazy" />
+      </div>
+      <div class="col-lg-6 content">
+        <h2>Built for everyday work</h2>
+        <h3>Simple, dependable and safe digital products for individuals, local businesses and institutions</h3>
+        <ul>
+          {aboutPoints.map((point) => (
+            <li><i class="bi bi-check-circle"></i>{point}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,50 +1,56 @@
 ---
 import Base from "../layouts/Base.astro";
-const year = new Date().getFullYear();
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Mission from "../components/Mission.astro";
+import Services from "../components/Services.astro";
+import Technologies from "../components/Technologies.astro";
+import Portfolio from "../components/Portfolio.astro";
+import Team from "../components/Team.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
 ---
 
-<Base title="goclever.in — Coming Soon" description="Our new website is on the way.">
-  <main>
-    <span class="badge">Coming soon</span>
-    <h1>Something new is on the way</h1>
-    <p>We're working on our new website. Please check back shortly.</p>
-    <footer>&copy; {year} goclever.in</footer>
-  </main>
-</Base>
+<Base>
+  <Header />
+  <Hero />
+  <main id="main">
+    <About />
+    <Mission />
+    <Services />
+    <Technologies />
+    <Portfolio />
 
-<style is:global>
-  :root {
-    --bg: #0f172a;
-    --fg: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    background: radial-gradient(circle at 20% 20%, #1e293b, var(--bg) 60%);
-    color: var(--fg);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.5;
-    text-align: center;
-  }
-  main { max-width: 36rem; }
-  .badge {
-    display: inline-block;
-    margin-bottom: 1.5rem;
-    padding: 0.25rem 0.85rem;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    color: var(--accent);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin-bottom: 1rem; }
-  p { color: var(--muted); font-size: 1.1rem; }
-  footer { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
-</style>
+    <section id="testimonials">
+      <div class="container" data-aos="fade-up">
+        <div class="section-header">
+          <h2>Testimonials</h2>
+        </div>
+        <h4>Will be updated soon</h4>
+      </div>
+    </section>
+
+    <section id="call-to-action">
+      <div class="container" data-aos="zoom-out">
+        <div class="row">
+          <div class="col-lg-9 text-center text-lg-start">
+            <h3 class="cta-title">Want your daily work to be simpler?</h3>
+            <p class="cta-text">
+              Whether you run a shop, salon, clinic, restaurant, academy or society, tell us how your day-to-day work
+              could take less time, fewer steps and fewer errors.
+            </p>
+          </div>
+          <div class="col-lg-3 cta-btn-container text-center">
+            <a class="cta-btn align-middle" href={`tel:${site.phoneHref}`}>Call us Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Team />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

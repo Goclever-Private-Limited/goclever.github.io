@@ -1,21 +1,58 @@
 ---
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import "swiper/css/bundle";
+import "aos/dist/aos.css";
+import "glightbox/dist/css/glightbox.min.css";
+import "../styles/style.css";
+import { site } from "../data/site";
+
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
 }
-const { title, description = "" } = Astro.props;
+const { title = site.title, description = site.description } = Astro.props;
+const GA_ID = "G-2YTV6VVZDY";
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="keywords" content={site.keywords} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Raleway:300,400,500,700,800|Montserrat:300,400,700&display=swap"
+      rel="stylesheet"
+    />
+    {
+      import.meta.env.PROD && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+          <script is:inline define:vars={{ GA_ID }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+            gtag("config", GA_ID);
+          </script>
+        </>
+      )
+    }
   </head>
   <body>
     <slot />
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Back to top">
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+    <script>
+      import "../scripts/main.js";
+    </script>
   </body>
 </html>

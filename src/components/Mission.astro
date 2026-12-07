@@ -1,0 +1,100 @@
+---
+import { mission, vision, commitments } from "../data/site";
+
+const statements = [
+  { number: "1", ...mission },
+  { number: "2", ...vision },
+];
+---
+
+<section id="mission">
+  <div class="container" data-aos="fade-up">
+    <div class="section-header">
+      <h2>Mission &amp; Vision</h2>
+      <p>What we are here to do, and the company we aim to become</p>
+    </div>
+
+    <div class="row gy-4">
+      {statements.map((item) => (
+        <div class="col-lg-6">
+          <article class="statement">
+            <span class="statement-number" aria-hidden="true">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        </div>
+      ))}
+    </div>
+
+    <div class="row gy-4 mt-1">
+      {commitments.map((item, i) => (
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={(i + 1) * 100}>
+          <div class="commitment">
+            <i class:list={["bi", item.icon]}></i>
+            <h4>{item.title}</h4>
+            <p>{item.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  #mission {
+    padding: 60px 0;
+    background: #f7faf9;
+  }
+  .statement {
+    position: relative;
+    height: 100%;
+    padding: 40px 36px 36px;
+    background: #fff;
+    border-top: 4px solid #50d8af;
+    box-shadow: 10px 10px 15px rgba(73, 78, 92, 0.1);
+  }
+  .statement-number {
+    position: absolute;
+    top: 14px;
+    right: 24px;
+    font-family: Montserrat, sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: #50d8af;
+    opacity: 0.25;
+  }
+  .statement h3 {
+    margin-bottom: 16px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0c2e8a;
+  }
+  .statement p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 26px;
+  }
+  .commitment {
+    height: 100%;
+    padding: 28px 24px;
+    text-align: center;
+    background: #fff;
+    box-shadow: 0 0 20px rgba(73, 78, 92, 0.08);
+  }
+  .commitment i {
+    font-size: 40px;
+    color: #50d8af;
+  }
+  .commitment h4 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0c2e8a;
+  }
+  .commitment p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+  }
+</style>

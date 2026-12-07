@@ -1,0 +1,13 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer id="footer">
+  <div class="container">
+    <div class="copyright">
+      &copy; Copyright {year} <strong>{site.name}</strong>. All Rights Reserved
+    </div>
+    <div class="copyright mt-1">CIN: {site.cin}</div>
+  </div>
+</footer>
