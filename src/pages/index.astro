@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+const year = new Date().getFullYear();
+---
+
+<Base title="goclever.in — Coming Soon" description="Our new website is on the way.">
+  <main>
+    <span class="badge">Coming soon</span>
+    <h1>Something new is on the way</h1>
+    <p>We're working on our new website. Please check back shortly.</p>
+    <footer>&copy; {year} goclever.in</footer>
+  </main>
+</Base>
+
+<style is:global>
+  :root {
+    --bg: #0f172a;
+    --fg: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: radial-gradient(circle at 20% 20%, #1e293b, var(--bg) 60%);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    text-align: center;
+  }
+  main { max-width: 36rem; }
+  .badge {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    padding: 0.25rem 0.85rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin-bottom: 1rem; }
+  p { color: var(--muted); font-size: 1.1rem; }
+  footer { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
+</style>
