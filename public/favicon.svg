@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GoClever">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64">
+      <stop offset="0" stop-color="#0c2e8a"/>
+      <stop offset="1" stop-color="#06143d"/>
+    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="19" cy="13" r="51">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mint" gradientUnits="userSpaceOnUse" x1="8" y1="14" x2="34" y2="40">
+      <stop offset="0" stop-color="#7ef0c8"/>
+      <stop offset="1" stop-color="#2dc899"/>
+    </linearGradient>
+    <!-- Identical letterforms: radius 10, stroke 6 -->
+    <path id="c" d="M50.07 29.93A10 10 0 1 0 50.07 44.07"/>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="15" fill="url(#glow)"/>
+  <!-- G (upper left, mint) -->
+  <path d="M28.07 19.93A10 10 0 1 0 31 27H24" fill="none" stroke="url(#mint)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cut-out so the C reads cleanly where it crosses the G -->
+  <use href="#c" fill="none" stroke="url(#bg)" stroke-width="10" stroke-linecap="round"/>
+  <use href="#c" fill="none" stroke="url(#glow)" stroke-width="10" stroke-linecap="round"/>
+  <!-- C (lower right, white) -->
+  <use href="#c" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+</svg>

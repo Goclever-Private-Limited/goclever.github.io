@@ -1,0 +1,109 @@
+---
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import "swiper/css/bundle";
+import "aos/dist/aos.css";
+import "glightbox/dist/css/glightbox.min.css";
+import "../styles/style.css";
+import "../styles/enterprise.css";
+import { site } from "../data/site";
+
+interface Props {
+  /** Page-specific title; the brand suffix is appended automatically. */
+  title?: string;
+  description?: string;
+  /** Keep transactional pages (checkout, payment results) out of search indexes. */
+  noindex?: boolean;
+}
+const { title, description = site.description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.titleSuffix}` : site.title;
+const canonical = new URL(Astro.url.pathname.replace(/\/+$/, "") || "/", Astro.site);
+// Square brand icon: WhatsApp, Slack, LinkedIn and X render it as the link thumbnail.
+const shareImage = new URL("/favicon-512.png", Astro.site);
+const GA_ID = "G-2YTV6VVZDY";
+const orgJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  alternateName: site.brand,
+  url: Astro.site?.toString(),
+  logo: shareImage.toString(),
+  description: site.description,
+  slogan: "AI Integration Partner for Enterprises",
+  email: site.email,
+  telephone: site.phone,
+  address: { "@type": "PostalAddress", streetAddress: site.address, addressLocality: "Pune", addressRegion: "Maharashtra", addressCountry: "IN" },
+});
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={site.keywords} />
+    <meta name="application-name" content={site.brand} />
+    <meta name="theme-color" content="#0c2e8a" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph (WhatsApp, LinkedIn, Facebook, Slack) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content={`${site.brand} — AI Integration Partner for Enterprises`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:secure_url" content={shareImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content={`${site.brand} — AI Integration Partner for Enterprises`} />
+    <meta itemprop="image" content={shareImage} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <script type="application/ld+json" set:html={orgJsonLd} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Raleway:300,400,500,700,800|Montserrat:300,400,700&display=swap"
+      rel="stylesheet"
+    />
+    {
+      import.meta.env.PROD && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+          <script is:inline define:vars={{ GA_ID }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+            gtag("config", GA_ID);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body>
+    <slot />
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Back to top">
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

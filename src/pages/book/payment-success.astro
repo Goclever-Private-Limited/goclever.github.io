@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Base title="Payment Successful — Session Requested" description="Thank you. A GoClever expert will confirm your slot and send a calendar invite within one business day." noindex>
+  <Header />
+  <main id="main" class="gc-book-layout" data-result="success">
+    <div class="container">
+      <div class="gc-form-card text-center mx-auto" style="max-width: 720px">
+        <div class="gc-banner warn text-start mb-4 d-none" data-demo>
+          <i class="bi bi-exclamation-triangle"></i>
+          <span><strong>Sandbox / demo payment.</strong> No money was charged. This simulates PayU's success redirect while the live gateway is being configured.</span>
+        </div>
+        <i class="bi bi-check-circle-fill gc-result-icon ok"></i>
+        <h1 class="h2 mt-3">Thank you — your session is requested</h1>
+        <p>Booking reference <strong data-field="ref"></strong></p>
+        <dl class="gc-kv text-start my-4">
+          <dt>Session</dt><dd data-field="planName">—</dd>
+          <dt>Preferred time</dt><dd data-field="when">—</dd>
+          <dt>Mode</dt><dd data-field="mode">—</dd>
+          <dt>Confirmation to</dt><dd data-field="email">—</dd>
+        </dl>
+        <p class="text-muted">
+          A GoClever expert will confirm your slot and send a calendar invite within one business day. Your PayU receipt is sent to your email separately.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+          <a class="btn-gc btn-gc-navy" href="/">Back to home</a>
+          <a class="btn-gc btn-gc-outline" href="/blog">Read our insights</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import "../../scripts/booking.ts";
+</script>

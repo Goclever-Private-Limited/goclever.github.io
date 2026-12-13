@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Base title="Payment Not Completed" description="Your expert session is not confirmed yet. Retry securely or contact us and we will help you reschedule." noindex>
+  <Header />
+  <main id="main" class="gc-book-layout" data-result="failed">
+    <div class="container">
+      <div class="gc-form-card text-center mx-auto" style="max-width: 680px">
+        <i class="bi bi-x-circle-fill gc-result-icon fail"></i>
+        <h1 class="h2 mt-3">Payment was not completed</h1>
+        <p>Booking reference <strong data-field="ref"></strong></p>
+        <p class="text-muted"><span data-field="reason">The payment was cancelled or declined.</span> If your account was debited for a failed attempt, the amount is normally reversed by your bank — share your booking reference with us and we will help track it.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+          <a class="btn-gc btn-gc-navy" href="/book/checkout"><i class="bi bi-arrow-repeat"></i> Try again</a>
+          <a class="btn-gc btn-gc-outline" href="#" data-mailto>Email booking instead</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import "../../scripts/booking.ts";
+</script>

@@ -1,0 +1,115 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import PageHeader from "../components/PageHeader.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+
+const reasons = [
+  {
+    icon: "bi-lightbulb",
+    title: "Work that ships",
+    text: "AI agent teams, consumer apps and quality programmes that go into production for real organisations — not into a slide deck.",
+  },
+  {
+    icon: "bi-person-check",
+    title: "Ownership from day one",
+    text: "Lean teams, no layers. What you build, you own — from discovery to production.",
+  },
+  {
+    icon: "bi-graph-up-arrow",
+    title: "Room to grow",
+    text: "Work across LLMs and agent frameworks, knowledge graphs, Angular, Flutter, Go and FastAPI, AWS and Salesforce.",
+  },
+  {
+    icon: "bi-emoji-smile",
+    title: "Honest workplace",
+    text: "Honest pricing, honest commitments and honest feedback — the same standard we hold our products to.",
+  },
+];
+
+const openings = [
+  {
+    role: "Full Stack Engineer",
+    type: "Full-time · Pune (on-site / hybrid)",
+    text: "Angular front ends with FastAPI or Go (Gin) backends. You will build and ship customer-facing features for web portals and business products end to end.",
+  },
+  {
+    role: "Flutter App Developer",
+    type: "Full-time · Pune (on-site / hybrid)",
+    text: "Build and maintain cross-platform Flutter apps used daily by customers — booking, ordering, community and citizen services.",
+  },
+  {
+    role: "QA Engineer",
+    type: "Full-time · Pune (on-site / hybrid)",
+    text: "Own test plans and regression for our web and app products, and help the team ship dependable releases.",
+  },
+];
+---
+
+<Base
+  title={`Careers`}
+  description="Build AI agent teams, better consumer apps and rigorous product quality for organisations across industries. See open roles in Pune."
+>
+  <Header />
+  <PageHeader
+    title="Careers"
+    subtitle="Build AI, experiences and quality that organisations rely on every day"
+  />
+  <main id="main">
+    <section id="career-reasons" class="feature-grid">
+      <div class="container" data-aos="fade-up">
+        <div class="section-header">
+          <h2>Why work with us</h2>
+          <p>Being part of Go Clever means your work reaches real customers, fast</p>
+        </div>
+        <div class="row gy-4">
+          {reasons.map((reason, i) => (
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={(i + 1) * 100}>
+              <div class="box h-100">
+                <div class="icon-lg"><i class:list={["bi", reason.icon]}></i></div>
+                <h4>{reason.title}</h4>
+                <p>{reason.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="openings" style="background:#f7faf9">
+      <div class="container" data-aos="fade-up">
+        <div class="section-header">
+          <h2>Current openings</h2>
+          <p>Don't see your role? Send your CV anyway — we hire when the right person appears</p>
+        </div>
+        <div class="row gy-4">
+          {openings.map((opening, i) => (
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={(i + 1) * 100}>
+              <div class="opening h-100">
+                <span class="badge-open">Open</span>
+                <h4>{opening.role}</h4>
+                <p class="opening-type mb-2">{opening.type}</p>
+                <p class="mb-3">{opening.text}</p>
+                <p class="mb-0">
+                  <a href={`mailto:${site.email}?subject=Application: ${encodeURIComponent(opening.role)}`}>
+                    Apply by email <i class="bi bi-arrow-right"></i>
+                  </a>
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CtaBand
+      title="Think you would fit in?"
+      text="Email your CV and a few lines about products you have built — we read every application."
+      href={`mailto:${site.email}?subject=Application`}
+      label="Email your CV"
+    />
+  </main>
+  <Footer />
+</Base>

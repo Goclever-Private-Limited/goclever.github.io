@@ -1,0 +1,123 @@
+---
+import type { Plan } from "../data/booking";
+import { timeSlots, companySizes, meetingModes, formatINR } from "../data/booking";
+
+interface Props {
+  plan: Plan;
+}
+const { plan } = Astro.props;
+---
+
+<form class="gc-form-card" data-booking-form data-plan={plan.key} novalidate>
+  <h2>Book your {plan.name}</h2>
+  <p class="text-muted">Tell us about your challenge and pick a slot. You will review the details and pay {formatINR(plan.fee)} via PayU on the next step.</p>
+
+  <div class="gc-form-error" role="alert" aria-live="assertive" data-form-error></div>
+
+  <fieldset>
+    <legend><span class="num">1</span> About you</legend>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="bk-name" class="form-label">Full name *</label>
+        <input id="bk-name" name="name" class="form-control" required minlength="2" maxlength="60" autocomplete="name" />
+      </div>
+      <div class="col-md-6">
+        <label for="bk-email" class="form-label">Work email *</label>
+        <input id="bk-email" name="email" type="email" class="form-control" required maxlength="100" autocomplete="email" />
+      </div>
+      <div class="col-md-6">
+        <label for="bk-phone" class="form-label">Mobile / WhatsApp *</label>
+        <input id="bk-phone" name="phone" type="tel" class="form-control" required maxlength="16" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" />
+      </div>
+      <div class="col-md-6">
+        <label for="bk-company" class="form-label">Company *</label>
+        <input id="bk-company" name="company" class="form-control" required maxlength="100" autocomplete="organization" />
+      </div>
+      <div class="col-md-6">
+        <label for="bk-role" class="form-label">Your role</label>
+        <input id="bk-role" name="role" class="form-control" maxlength="80" autocomplete="organization-title" placeholder="e.g. CTO, Head of Operations" />
+      </div>
+      <div class="col-md-6">
+        <label for="bk-size" class="form-label">Company size</label>
+        <select id="bk-size" name="companySize" class="form-select">
+          <option value="">Select</option>
+          {companySizes.map((s) => <option value={s}>{s} employees</option>)}
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="num">2</span> Your problem</legend>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="bk-topic" class="form-label">What do you need help with? *</label>
+        <select id="bk-topic" name="topic" class="form-select" required>
+          <option value="">Select a topic</option>
+          {plan.topics.map((t) => <option value={t}>{t}</option>)}
+          <option value="Something else">Something else</option>
+        </select>
+      </div>
+      {plan.askUrl && (
+        <div class="col-md-6">
+          <label for="bk-url" class="form-label">Product URL / app link</label>
+          <input id="bk-url" name="productUrl" type="url" class="form-control" maxlength="200" placeholder="https://" />
+        </div>
+      )}
+      <div class="col-12">
+        <label for="bk-problem" class="form-label">Describe the problem *</label>
+        <textarea id="bk-problem" name="problem" class="form-control" rows="5" required minlength="30" maxlength="2000"
+          placeholder="What is happening today, who is affected, which systems are involved and what have you tried?"></textarea>
+        <div class="form-text"><span data-count="problem">0</span>/2000 characters · minimum 30. Please do not include passwords, API keys or customer personal data.</div>
+      </div>
+      <div class="col-12">
+        <label for="bk-outcome" class="form-label">What would a great outcome look like?</label>
+        <input id="bk-outcome" name="outcome" class="form-control" maxlength="300" />
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="num">3</span> Date & time (IST)</legend>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="bk-date" class="form-label">Preferred date *</label>
+        <input id="bk-date" name="date" type="date" class="form-control" required />
+        <div class="form-text">Monday to Saturday, from tomorrow.</div>
+      </div>
+      <div class="col-md-6">
+        <label for="bk-mode" class="form-label">Meeting mode *</label>
+        <select id="bk-mode" name="mode" class="form-select" required>
+          {meetingModes.map((m) => <option value={m}>{m}</option>)}
+        </select>
+      </div>
+      <div class="col-12">
+        <span class="form-label d-block" id="bk-time-label">Preferred time slot *</span>
+        <div class="gc-slots" role="radiogroup" aria-labelledby="bk-time-label">
+          {timeSlots.map((t, i) => (
+            <>
+              <input type="radio" id={`bk-time-${i}`} name="time" value={t} required />
+              <label for={`bk-time-${i}`}>{t}</label>
+            </>
+          ))}
+        </div>
+      </div>
+      <div class="col-12">
+        <label for="bk-alt" class="form-label">Alternative slot (optional)</label>
+        <input id="bk-alt" name="altSlot" class="form-control" maxlength="100" placeholder="e.g. Any weekday after 4 pm" />
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="form-check mb-4">
+    <input class="form-check-input" type="checkbox" id="bk-consent" name="consent" required />
+    <label class="form-check-label" for="bk-consent">
+      I agree that GoClever may use these details to schedule and prepare for this meeting, as described in the{" "}
+      <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. *
+    </label>
+  </div>
+
+  <button type="submit" class="btn-gc btn-gc-navy w-100 justify-content-center">
+    Continue to review & payment <i class="bi bi-arrow-right"></i>
+  </button>
+</form>

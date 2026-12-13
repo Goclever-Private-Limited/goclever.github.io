@@ -1,0 +1,268 @@
+---
+import type { Block, BookingKey } from "../../data/content/types";
+import Faq from "./Faq.astro";
+import BookCta from "../BookCta.astro";
+
+interface Props {
+  blocks: Block[];
+  booking?: BookingKey;
+}
+const { blocks, booking } = Astro.props;
+const colClass = (cols = 3) => ({ 2: "col-md-6", 3: "col-lg-4 col-md-6", 4: "col-xl-3 col-lg-4 col-md-6" })[cols];
+---
+
+{blocks.map((block, bi) => {
+  switch (block.type) {
+    case "intro":
+      return (
+        <section class="gc-section">
+          <div class="container" data-aos="fade-up">
+            <div class="row gy-4 align-items-start">
+              <div class:list={[block.aside ? "col-lg-7" : "col-lg-10"]}>
+                {block.eyebrow && <span class="gc-eyebrow">{block.eyebrow}</span>}
+                <h2 class="gc-h2">{block.title}</h2>
+                {block.paragraphs.map((p) => <p class="gc-lead">{p}</p>)}
+                {block.points && (
+                  <ul class="gc-ticks">
+                    {block.points.map((pt) => <li><i class="bi bi-check-circle-fill"></i>{pt}</li>)}
+                  </ul>
+                )}
+              </div>
+              {block.aside && (
+                <div class="col-lg-5">
+                  <aside class="gc-aside">
+                    <h3>{block.aside.title}</h3>
+                    <ul>
+                      {block.aside.items.map((it) => <li><i class="bi bi-arrow-right-short"></i>{it}</li>)}
+                    </ul>
+                  </aside>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    case "features":
+      return (
+        <section id={block.id} class:list={["gc-section", { "gc-tint": block.tone === "tint", "gc-dark": block.tone === "dark" }]}>
+          <div class="container" data-aos="fade-up">
+            <div class="gc-section-head">
+              <h2 class="gc-h2">{block.title}</h2>
+              {block.subtitle && <p>{block.subtitle}</p>}
+            </div>
+            <div class="row gy-4">
+              {block.items.map((f, i) => {
+                const inner = (
+                  <div class="gc-card h-100">
+                    <div class="gc-card-icon"><i class:list={["bi", f.icon]}></i></div>
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
+                    {f.points && <ul class="gc-mini-list">{f.points.map((p) => <li>{p}</li>)}</ul>}
+                    {f.href && <span class="gc-more">Learn more <i class="bi bi-arrow-right"></i></span>}
+                  </div>
+                );
+                return (
+                  <div class={colClass(block.cols)} data-aos="fade-up" data-aos-delay={(i % 4) * 80}>
+                    {f.href ? <a class="gc-card-link" href={f.href}>{inner}</a> : inner}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+    case "steps":
+      return (
+        <section id={block.id} class="gc-section gc-tint">
+          <div class="container" data-aos="fade-up">
+            <div class="gc-section-head">
+              <h2 class="gc-h2">{block.title}</h2>
+              {block.subtitle && <p>{block.subtitle}</p>}
+            </div>
+            <ol class="gc-steps">
+              {block.items.map((s, i) => (
+                <li data-aos="fade-up" data-aos-delay={i * 80}>
+                  <span class="gc-step-num">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    {s.duration && <span class="gc-step-dur">{s.duration}</span>}
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    case "stats":
+      return (
+        <section class="gc-stats">
+          <div class="container">
+            <div class="row gy-4 text-center">
+              {block.items.map((s) => (
+                <div class="col-6 col-lg-3">
+                  <div class="gc-stat-value">{s.value}</div>
+                  <div class="gc-stat-label">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "table":
+      return (
+        <section id={block.id} class="gc-section">
+          <div class="container" data-aos="fade-up">
+            <div class="gc-section-head">
+              <h2 class="gc-h2">{block.title}</h2>
+              {block.subtitle && <p>{block.subtitle}</p>}
+            </div>
+            <div class="table-responsive gc-table-wrap">
+              <table class="table gc-table align-middle">
+                <thead>
+                  <tr>{block.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row) => (
+                    <tr>{row.map((cell, ci) => (ci === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {block.note && <p class="gc-note"><i class="bi bi-info-circle"></i> {block.note}</p>}
+          </div>
+        </section>
+      );
+    case "companies":
+      return (
+        <section id={block.id} class="gc-section">
+          <div class="container" data-aos="fade-up">
+            <div class="gc-section-head">
+              <h2 class="gc-h2">{block.title}</h2>
+              {block.subtitle && <p>{block.subtitle}</p>}
+            </div>
+            <div class="row gy-4">
+              {block.items.map((c, i) => (
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={(i % 3) * 80}>
+                  <article class="gc-company h-100">
+                    <header>
+                      <span class="gc-company-mark" aria-hidden="true">{c.name.slice(0, 1)}</span>
+                      <div>
+                        <h3>{c.name}</h3>
+                        <span class="gc-company-sector">{c.sector}</span>
+                      </div>
+                    </header>
+                    <p>{c.initiative}</p>
+                    <p class="gc-company-lesson"><i class="bi bi-lightbulb"></i> {c.lesson}</p>
+                  </article>
+                </div>
+              ))}
+            </div>
+            {block.note && <p class="gc-note mt-4"><i class="bi bi-info-circle"></i> {block.note}</p>}
+          </div>
+        </section>
+      );
+    case "chips":
+      return (
+        <section id={block.id} class="gc-section">
+          <div class="container" data-aos="fade-up">
+            <div class="gc-section-head">
+              <h2 class="gc-h2">{block.title}</h2>
+              {block.subtitle && <p>{block.subtitle}</p>}
+            </div>
+            <div class="row gy-4">
+              {block.groups.map((g) => (
+                <div class="col-lg-4 col-md-6">
+                  <div class="gc-chip-group h-100">
+                    <h3>{g.icon && <i class:list={["bi", g.icon]}></i>} {g.label}</h3>
+                    <div class="gc-chips">{g.items.map((it) => <span class="gc-chip">{it}</span>)}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "departments":
+      return (
+        <section class="gc-section">
+          <div class="container">
+            <div class="gc-section-head" data-aos="fade-up">
+              <h2 class="gc-h2">{block.title}</h2>
+              {block.subtitle && <p>{block.subtitle}</p>}
+            </div>
+            <nav class="gc-jump" aria-label="Departments">
+              {block.items.map((d) => <a href={`#${d.id}`}><i class:list={["bi", d.icon]}></i> {d.name}</a>)}
+            </nav>
+            {block.items.map((d) => (
+              <article id={d.id} class="gc-dept" data-aos="fade-up">
+                <div class="gc-dept-head">
+                  <div class="gc-card-icon"><i class:list={["bi", d.icon]}></i></div>
+                  <div>
+                    <h3>{d.name}</h3>
+                    <p>{d.summary}</p>
+                  </div>
+                </div>
+                <div class="row gy-3">
+                  <div class="col-lg-6">
+                    <h4>Agents</h4>
+                    <ul class="gc-agent-list">
+                      {d.agents.map((a) => <li><strong>{a.name}</strong><span>{a.text}</span></li>)}
+                    </ul>
+                  </div>
+                  <div class="col-lg-3 col-md-6">
+                    <h4>Connected sources</h4>
+                    <div class="gc-chips">{d.sources.map((s) => <span class="gc-chip">{s}</span>)}</div>
+                    <h4 class="mt-3">KPIs</h4>
+                    <div class="gc-chips">{d.kpis.map((k) => <span class="gc-chip gc-chip-mint">{k}</span>)}</div>
+                  </div>
+                  <div class="col-lg-3 col-md-6">
+                    <h4>Human checkpoint</h4>
+                    <p class="gc-human"><i class="bi bi-person-check"></i> {d.humanCheckpoint}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+    case "checklist":
+      return (
+        <section id={block.id} class="gc-section gc-tint">
+          <div class="container" data-aos="fade-up">
+            <div class="gc-section-head">
+              <h2 class="gc-h2">{block.title}</h2>
+              {block.subtitle && <p>{block.subtitle}</p>}
+            </div>
+            <div class="row gy-4">
+              {block.columns.map((col) => (
+                <div class="col-lg-4">
+                  <div class="gc-checklist h-100">
+                    <h3>{col.title}</h3>
+                    <ul>{col.items.map((it) => <li><i class="bi bi-check2"></i>{it}</li>)}</ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "quote":
+      return (
+        <section class="gc-quote">
+          <div class="container" data-aos="zoom-in">
+            <blockquote>
+              <p>“{block.text}”</p>
+              <footer>— {block.by}</footer>
+            </blockquote>
+          </div>
+        </section>
+      );
+    case "faq":
+      return <Faq title={block.title} items={block.items} id={`faq-${bi}`} />;
+    case "cta":
+      return <BookCta title={block.title} text={block.text} booking={booking} />;
+    default:
+      return null;
+  }
+})}

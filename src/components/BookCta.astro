@@ -1,0 +1,36 @@
+---
+import type { BookingKey } from "../data/content/types";
+import { plans, formatINR } from "../data/booking";
+
+interface Props {
+  title?: string;
+  text?: string;
+  booking?: BookingKey;
+}
+const {
+  title = "Talk to a GoClever expert",
+  text = "Share your problem, choose a date and time, and pay securely via PayU to confirm your session.",
+  booking,
+} = Astro.props;
+const plan = booking ? plans[booking] : undefined;
+---
+
+<section class="gc-book-cta">
+  <div class="container" data-aos="zoom-out">
+    <div class="row align-items-center gy-3">
+      <div class="col-lg-8">
+        <h3>{title}</h3>
+        <p class="mb-0">{text}</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        {plan ? (
+          <a class="btn-gc" href={`/book/${plan.key}`}>
+            <i class="bi bi-calendar2-check"></i> Book {plan.short} session · {formatINR(plan.fee)}
+          </a>
+        ) : (
+          <a class="btn-gc" href="/book"><i class="bi bi-calendar2-check"></i> Book an expert</a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

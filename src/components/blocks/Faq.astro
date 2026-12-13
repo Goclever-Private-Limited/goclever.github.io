@@ -1,0 +1,26 @@
+---
+import type { Faq } from "../../data/content/types";
+
+interface Props {
+  title?: string;
+  items: Faq[];
+  id?: string;
+}
+const { title = "Frequently asked questions", items, id = "faq" } = Astro.props;
+---
+
+<section class="gc-section" id={id}>
+  <div class="container" data-aos="fade-up">
+    <div class="gc-section-head">
+      <h2 class="gc-h2">{title}</h2>
+    </div>
+    <div class="gc-faq">
+      {items.map((item) => (
+        <details>
+          <summary>{item.q}<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

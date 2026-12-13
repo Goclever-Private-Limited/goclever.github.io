@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SimpleHero from "../components/SimpleHero.astro";
+import Blocks from "../components/blocks/Blocks.astro";
+import type { Block } from "../data/content/types";
+import { aboutPoints } from "../data/site";
+
+const blocks: Block[] = [
+  {
+    type: "intro",
+    eyebrow: "Our difference",
+    title: "A builder's AI partner — not a slide-deck consultancy",
+    paragraphs: [
+      "GoClever started by building and running digital products used every day by businesses, institutions and citizens. We bring that same product discipline to every engagement — AI integration, consumer app experience and product quality: ship something useful early, measure it honestly and keep improving it.",
+      "We are independent of any single model vendor or platform, so our recommendations are driven by your outcomes, your data constraints and your budget.",
+    ],
+    points: ["Senior practitioners on every engagement", "Model- and platform-agnostic advice", "Open-source foundations you own", "Fixed-scope phases with clear deliverables"],
+  },
+  {
+    type: "features",
+    title: "What clients can expect",
+    cols: 3,
+    items: [
+      { icon: "bi-speedometer", title: "Value in 90 days", text: "A phased plan that puts a Knowledge Book and an agent team into production within a quarter." },
+      { icon: "bi-unlock", title: "No lock-in", text: "Open formats, open-source components and full handover of code, prompts and evaluations." },
+      { icon: "bi-shield-check", title: "Security first", text: "OWASP-aligned engineering, permission-aware retrieval and audit trails by default." },
+      { icon: "bi-people", title: "People-centred change", text: "Champions, training and process redesign so AI is actually adopted." },
+      { icon: "bi-graph-up-arrow", title: "Measured outcomes", text: "Every use case has a baseline, a KPI and a monthly value report." },
+      { icon: "bi-globe2", title: "India-based, globally ready", text: "Pune-based team working across time zones — fluent in Indian languages and regulations, and in world-class models and tools." },
+    ],
+  },
+  { type: "stats", items: aboutPoints.map((p) => { const [value, ...rest] = p.split(" "); return { value, label: rest.join(" ") }; }) },
+  {
+    type: "table",
+    title: "GoClever vs. typical alternatives",
+    columns: ["", "GoClever", "Large consultancy", "Single-vendor platform", "DIY"],
+    rows: [
+      ["Time to first production use case", "~90 days", "Often 6+ months", "Fast for vendor's use cases", "Varies widely"],
+      ["Model choice", "Any, per task", "Varies", "Vendor's models", "Any"],
+      ["Ownership of code & data", "Fully yours", "Usually yours", "Platform-dependent", "Yours"],
+      ["Knowledge Book & ontology", "Core of the method", "Sometimes", "Limited to platform", "Rarely"],
+      ["Cost profile", "Lean senior team", "High", "Licence-driven", "Internal headcount"],
+    ],
+    note: "Indicative comparison based on typical engagement patterns; individual providers differ.",
+  },
+  { type: "cta", title: "See whether we are the right fit", text: "A 60-minute strategy session gives you a practical plan whether or not you work with us." },
+];
+---
+
+<Base title="Why GoClever" description="Builder mindset, model-agnostic advice, open-source foundations and measurable value within 90 days — what organisations get from working with us.">
+  <Header />
+  <SimpleHero title="Why GoClever" eyebrow="AI Integration Partner for Enterprises" subtitle="Practical, secure, model-agnostic AI integration from a team that builds and runs real products." crumbs={[{ label: "Company", href: "/about" }, { label: "Why GoClever" }]} />
+  <main id="main"><Blocks blocks={blocks} booking="ai-integration" /></main>
+  <Footer />
+</Base>

@@ -1,0 +1,76 @@
+---
+import { companyLinks, importantLinks, site } from "../data/site";
+import { aiIntegration, consumerExperience, productConsulting, pageHref } from "../data/content";
+const year = new Date().getFullYear();
+const aiLinks = aiIntegration.pages.slice(1).map((p) => ({ label: p.menuLabel, href: pageHref(aiIntegration, p) }));
+const serviceLinks = [
+  { label: consumerExperience.name, href: "/consumer-experience" },
+  ...consumerExperience.pages.slice(1, 4).map((p) => ({ label: p.menuLabel, href: pageHref(consumerExperience, p) })),
+  { label: productConsulting.name, href: "/product-consulting" },
+  ...productConsulting.pages.slice(1, 4).map((p) => ({ label: p.menuLabel, href: pageHref(productConsulting, p) })),
+];
+---
+
+<footer id="footer">
+  <div class="footer-book">
+    <div class="container d-lg-flex align-items-center justify-content-between gap-4">
+      <div>
+        <h3>Talk to a GoClever expert</h3>
+        <p class="mb-lg-0">Share your problem, pick a time and pay securely with PayU. You will get a calendar invite within one business day.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn-gc" href="/book/ai-integration"><i class="bi bi-stars"></i> AI Integration</a>
+        <a class="btn-gc btn-gc-outline-light" href="/book/consumer-experience">Consumer Apps</a>
+        <a class="btn-gc btn-gc-outline-light" href="/book/product-consulting">QA & Consulting</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-top">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-3 col-md-6">
+          <h5>Go<span>Clever</span></h5>
+          <p class="footer-about">{site.footerAbout}</p>
+          <p class="mb-0 small">CIN: {site.cin}</p>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>AI Integration</h5>
+          <ul class="footer-links">
+            {aiLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5>Services</h5>
+          <ul class="footer-links">
+            {serviceLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5>Company</h5>
+          <ul class="footer-links">
+            {companyLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href="/industries">Industries</a></li>
+            <li><a href="/blog">Insights</a></li>
+            {importantLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-12">
+          <h5>Get in touch</h5>
+          <p class="mb-2">{site.address}</p>
+          <p class="mb-1"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p class="mb-1"><a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
+          <p class="mb-0">
+            <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp me-1"></i>WhatsApp {site.whatsapp}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="copyright container">
+    <p class="mb-2">&copy; Copyright {year} <strong>{site.name}</strong>. All Rights Reserved</p>
+    <p class="trademark-note mb-0">
+      Third-party company, product and model names are trademarks of their respective owners and are used for identification
+      and reference only. Their mention does not imply partnership, endorsement or that they are GoClever clients.
+    </p>
+  </div>
+</footer>

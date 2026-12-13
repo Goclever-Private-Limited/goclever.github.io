@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import SimpleHero from "../../components/SimpleHero.astro";
+import BookCta from "../../components/BookCta.astro";
+import { articles } from "../../data/insights";
+
+const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const categories = [...new Set(articles.map((a) => a.category))];
+---
+
+<Base title="Insights on Enterprise AI, Ontology & Product Quality" description="Practical articles from GoClever on enterprise AI integration, knowledge books, ontologies, agent teams, consumer app experience and product quality.">
+  <Header />
+  <SimpleHero title="Insights" eyebrow="From our practitioners" icon="bi-lightbulb" subtitle="Practical notes on enterprise AI integration, ontologies, agent teams, consumer experience and product quality." crumbs={[{ label: "Insights" }]} />
+  <main id="main">
+    {categories.map((cat, ci) => (
+      <section class:list={["gc-section", { "gc-tint": ci % 2 === 1 }]}>
+        <div class="container">
+          <div class="gc-section-head"><h2 class="gc-h2">{cat}</h2></div>
+          <div class="row gy-4">
+            {articles.filter((a) => a.category === cat).map((a) => (
+              <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <a class="gc-article-card" href={`/blog/${a.slug}`}>
+                  <div class="gc-card-icon"><i class:list={["bi", a.icon]}></i></div>
+                  <div class="gc-article-meta"><span>{fmt(a.date)}</span><span>{a.readMinutes} min read</span></div>
+                  <h3>{a.title}</h3>
+                  <p class="mb-0">{a.summary}</p>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+    <BookCta />
+  </main>
+  <Footer />
+</Base>

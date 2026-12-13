@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ServiceCards from "../../components/ServiceCards.astro";
+import About from "../../components/About.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Footer from "../../components/Footer.astro";
+import { site } from "../../data/site";
+---
+
+<Base
+  title="Engineering Services"
+  description="Web and mobile apps, business software, e-commerce, education platforms, cloud and Salesforce CRM — the engineering behind our AI, experience and quality practices."
+>
+  <Header />
+  <PageHeader
+    title="Services"
+    subtitle="The engineering that powers our AI integration, consumer experience and product quality practices"
+  />
+  <main id="main">
+    <ServiceCards />
+    <About />
+    <CtaBand />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,76 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Faq from "../../components/blocks/Faq.astro";
+import { planList, formatINR } from "../../data/booking";
+import { verticals } from "../../data/content";
+
+const steps = [
+  { icon: "bi-chat-left-text", title: "Share your problem", text: "Tell us what is happening, who is affected and what a great outcome looks like." },
+  { icon: "bi-calendar2-week", title: "Pick a date & time", text: "Choose a slot Monday to Saturday (IST) and your preferred meeting mode." },
+  { icon: "bi-shield-lock", title: "Pay securely via PayU", text: "Cards, UPI, net banking and wallets through PayU's secure checkout." },
+  { icon: "bi-envelope-check", title: "Get your invite", text: "An expert confirms within one business day and sends a calendar invite." },
+];
+const faqs = [
+  { q: "Is the session fee refundable?", a: "If we cannot schedule a slot that works for you within 10 business days, we refund the fee in full. Reschedules are free with 24 hours' notice." },
+  { q: "Is the fee adjusted against a project?", a: "Yes. If you start an engagement with GoClever within 60 days, the session fee is credited against the first invoice." },
+  { q: "Who will I meet?", a: "A senior GoClever practitioner for your topic — an AI architect, UX/engineering lead or our QA lead — not a salesperson." },
+  { q: "Will you sign an NDA before the session?", a: "Yes. Mention it in your problem description and we will send our mutual NDA before the meeting." },
+];
+---
+
+<Base title="Book a Session with a GoClever Expert" description="Paid one-to-one sessions on AI integration, consumer app experience or product QA. Share your problem, choose a time and pay securely via PayU.">
+  <Header />
+  <section class="gc-page-hero">
+    <div class="container" data-aos="fade-up">
+      <nav class="gc-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="bi bi-chevron-right"></i><span>Book an Expert</span></nav>
+      <span class="gc-eyebrow gc-eyebrow-light"><i class="bi bi-calendar2-check"></i> Expert sessions</span>
+      <h1>Meet a GoClever expert</h1>
+      <p class="gc-hero-sub">Focused, practical sessions with senior practitioners. Share your problem, pick a time and pay securely via PayU.</p>
+    </div>
+  </section>
+  <main id="main">
+    <section class="gc-section">
+      <div class="container">
+        <div class="row gy-4">
+          {planList.map((plan, i) => (
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay={i * 100}>
+              <div class:list={["gc-vertical", { featured: i === 0 }]}>
+                {i === 0 && <span class="gc-tag">Most requested</span>}
+                <div class="gc-card-icon"><i class:list={["bi", plan.icon]}></i></div>
+                <h3>{plan.name}</h3>
+                <p class="mb-2">{verticals[i].tagline}</p>
+                <p class="mb-3"><strong class="fs-4">{formatINR(plan.fee)}</strong> · {plan.durationMin} min</p>
+                <ul>{plan.covers.map((c) => <li><i class="bi bi-check2-circle"></i>{c}</li>)}</ul>
+                <div class="actions">
+                  <a class="btn-gc" href={`/book/${plan.key}`}>Book now <i class="bi bi-arrow-right"></i></a>
+                  <a class:list={["btn-gc", i === 0 ? "btn-gc-outline-light" : "btn-gc-outline"]} href={`/${plan.key}`}>Learn more</a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="gc-section gc-tint">
+      <div class="container" data-aos="fade-up">
+        <div class="gc-section-head"><h2 class="gc-h2">How booking works</h2></div>
+        <div class="row gy-4">
+          {steps.map((s, i) => (
+            <div class="col-lg-3 col-md-6">
+              <div class="gc-card h-100">
+                <div class="gc-card-icon"><i class:list={["bi", s.icon]}></i></div>
+                <span class="gc-step-dur">Step {i + 1}</span>
+                <h3>{s.title}</h3>
+                <p class="mb-0">{s.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Faq items={faqs} />
+  </main>
+  <Footer />
+</Base>

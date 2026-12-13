@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SimpleHero from "../components/SimpleHero.astro";
+import Faq from "../components/blocks/Faq.astro";
+import BookCta from "../components/BookCta.astro";
+import { verticals } from "../data/content";
+import type { Faq as FaqItem } from "../data/content/types";
+
+const general: FaqItem[] = [
+  { q: "What is GoClever?", a: "GoClever (Go Clever Pvt Ltd, Pune) is an AI integration partner for enterprises. We also improve consumer app experiences and provide independent product quality consulting." },
+  { q: "How do I book a meeting with an expert?", a: "Choose a session on the Book an Expert page, describe your problem, pick a date and time, and pay securely via PayU. We confirm within one business day." },
+  { q: "How is my data handled?", a: "Booking details are used only to schedule and prepare for your session. Payments are processed by PayU — we never see your card or UPI details. See our Privacy Policy for details." },
+];
+const groups = [
+  { title: "General", id: "faq-general", items: general },
+  ...verticals.map((v) => ({
+    title: v.name,
+    id: `faq-${v.slug}`,
+    items: v.pages.flatMap((p) => p.blocks.flatMap((b) => (b.type === "faq" ? b.items : []))),
+  })),
+];
+---
+
+<Base title="Frequently Asked Questions" description="Answers about GoClever's AI integration, consumer app experience and product QA consulting services, and how expert bookings and PayU payments work.">
+  <Header />
+  <SimpleHero title="Frequently asked questions" eyebrow="Help" icon="bi-question-circle" subtitle="Everything you need to know about working with GoClever." crumbs={[{ label: "Company", href: "/about" }, { label: "FAQ" }]} />
+  <main id="main">
+    {groups.map((g) => <Faq title={g.title} items={g.items} id={g.id} />)}
+    <BookCta />
+  </main>
+  <Footer />
+</Base>

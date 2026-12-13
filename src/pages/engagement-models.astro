@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SimpleHero from "../components/SimpleHero.astro";
+import Blocks from "../components/blocks/Blocks.astro";
+import type { Block } from "../data/content/types";
+import { planList, formatINR } from "../data/booking";
+
+const blocks: Block[] = [
+  {
+    type: "features",
+    title: "Ways to work with GoClever",
+    subtitle: "Start small, prove value, then scale — each phase has a fixed scope and clear deliverables",
+    cols: 4,
+    items: [
+      { icon: "bi-calendar2-check", title: "Expert session", text: "A paid 45–60 minute session with a senior practitioner to diagnose your problem and outline next steps.", points: planList.map((p) => `${p.short}: ${formatINR(p.fee)}`), href: "/book" },
+      { icon: "bi-search", title: "Assessment sprint", text: "2–3 weeks: AI readiness, UX audit or end-to-end quality report with a prioritised roadmap." },
+      { icon: "bi-rocket-takeoff", title: "Implementation", text: "Fixed-scope phases to build the Knowledge Book, ontology, agent teams, app improvements or automation." },
+      { icon: "bi-arrow-repeat", title: "Managed operations", text: "Monthly retainer for monitoring, evaluation, improvements and new use cases." },
+    ],
+  },
+  {
+    type: "table",
+    title: "Typical engagement shapes",
+    columns: ["Engagement", "Duration", "Team", "Main deliverables"],
+    rows: [
+      ["AI readiness assessment", "2–3 weeks", "Engagement lead, AI architect", "Use-case portfolio, architecture, 90-day plan"],
+      ["Knowledge Book foundation", "4–8 weeks", "Knowledge engineer, AI engineer", "Live Knowledge Book for priority teams"],
+      ["Agent team pilot", "6–10 weeks", "AI architect, agent engineers, QA lead", "Agent team in production with KPIs"],
+      ["Consumer experience sprint", "4–8 weeks", "UX lead, engineers", "Audit, prototypes and shipped improvements"],
+      ["End-to-end quality report", "2–3 weeks", "QA lead, testers", "Full user-journey report and roadmap"],
+      ["Managed AI operations", "Monthly", "Shared team", "Monitoring, evaluation, monthly value report"],
+    ],
+    note: "Every proposal is fixed-scope and quoted after the expert session or assessment.",
+  },
+  {
+    type: "faq",
+    items: [
+      { q: "Do you work on fixed price or time and materials?", a: "Assessments and defined phases are fixed price. Ongoing operations and open-ended development use a monthly retainer." },
+      { q: "Can we start with a single department?", a: "Yes — most clients start with one department and one agent team, then scale based on measured results." },
+      { q: "Do you work with clients outside India?", a: "Yes. We work remotely with clients in other time zones and align with applicable regulations." },
+    ],
+  },
+];
+---
+
+<Base title="Engagement Models & Pricing" description="How to work with GoClever: paid expert sessions, assessment sprints, fixed-scope implementation phases and managed AI operations.">
+  <Header />
+  <SimpleHero title="Engagement models" eyebrow="Working with GoClever" icon="bi-briefcase" subtitle="Clear, fixed-scope phases — from a single expert session to managed AI operations." crumbs={[{ label: "Company", href: "/about" }, { label: "Engagement Models" }]} />
+  <main id="main"><Blocks blocks={blocks} /></main>
+  <Footer />
+</Base>

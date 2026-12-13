@@ -1,0 +1,12 @@
+# Copy to wrangler.toml, then set secrets with:
+#   npx wrangler secret put PAYU_KEY
+#   npx wrangler secret put PAYU_SALT
+name = "goclever-payu"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+PAYU_MODE = "test"                     # switch to "live" only after PayU go-live approval
+SITE_URL = "https://goclever.in"
+WORKER_URL = "https://pay.goclever.in" # the public URL this worker is deployed at
+# BOOKING_WEBHOOK_URL = ""             # optional: CRM / Slack / email relay endpoint

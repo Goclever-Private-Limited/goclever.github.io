@@ -1,0 +1,26 @@
+---
+import { services } from "../data/services";
+---
+
+<section id="services-overview" class="feature-grid">
+  <div class="container" data-aos="fade-up">
+    <div class="section-header">
+      <h2>What We Do</h2>
+      <p>Engineering services for startups, enterprises and the public sector</p>
+    </div>
+    <div class="row gy-4">
+      {services.map((service, i) => (
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={(i + 1) * 100}>
+          <a class="service-card" href={`/services/${service.slug}`}>
+            <div class="box h-100">
+              <div class="icon-lg"><i class:list={["bi", service.icon]}></i></div>
+              <h4>{service.title}</h4>
+              <p>{service.tagline}</p>
+              <span class="more">Learn more <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,97 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+const rows: [string, string][] = [
+  ["Name", "name"],
+  ["Email", "email"],
+  ["Phone", "phone"],
+  ["Company", "company"],
+  ["Topic", "topic"],
+  ["Product URL", "productUrl"],
+  ["Problem", "problem"],
+  ["Desired outcome", "outcome"],
+];
+---
+
+<Base title="Review & Pay" description="Check your session details, then pay securely via PayU to confirm your slot with a GoClever expert." noindex>
+  <Header />
+  <section class="gc-page-hero">
+    <div class="container">
+      <nav class="gc-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><i class="bi bi-chevron-right"></i><a href="/book">Book an Expert</a><i class="bi bi-chevron-right"></i><span>Review & pay</span>
+      </nav>
+      <h1>Review & pay</h1>
+      <p class="gc-hero-sub">Check your details, then complete payment securely with PayU to confirm your session.</p>
+    </div>
+  </section>
+  <main id="main" class="gc-book-layout" data-checkout>
+    <div class="container">
+      <div class="gc-form-card text-center d-none" data-checkout-empty>
+        <i class="bi bi-calendar-x gc-result-icon fail"></i>
+        <h2 class="mt-3">No booking in progress</h2>
+        <p>Your booking details were not found in this browser tab. Please start again.</p>
+        <a class="btn-gc btn-gc-navy" href="/book">Choose a session</a>
+      </div>
+
+      <div class="row gy-4 d-none" data-checkout-content>
+        <div class="col-lg-8">
+          <div class="gc-form-card">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="mb-1" data-field="planName"></h2>
+                <span class="text-muted">Booking reference <strong data-field="ref"></strong></span>
+              </div>
+              <a class="btn-gc btn-gc-outline" href="/book" data-edit><i class="bi bi-pencil"></i> Edit details</a>
+            </div>
+            <h3 class="h6 text-uppercase text-muted mt-4">Meeting</h3>
+            <dl class="gc-kv">
+              <dt>When</dt><dd data-field="when"></dd>
+              <dt>Mode</dt><dd data-field="mode"></dd>
+              <dt>Alternative</dt><dd data-field="alt"></dd>
+            </dl>
+            <h3 class="h6 text-uppercase text-muted mt-4">Your details</h3>
+            <dl class="gc-kv">
+              {rows.map(([label, key]) => (
+                <>
+                  <dt>{label}</dt>
+                  <dd data-field={key} style={key === "problem" ? "white-space: pre-line" : undefined}></dd>
+                </>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <aside class="gc-summary">
+            <h3>Order summary</h3>
+            <p class="mb-1" data-field="planName"></p>
+            <p class="text-muted small mb-2" data-field="duration"></p>
+            <div class="d-flex justify-content-between align-items-baseline border-top pt-3">
+              <span>Total</span>
+              <span class="fee" data-field="fee"></span>
+            </div>
+            <div class="gc-banner my-3"><i class="bi bi-info-circle"></i><span data-pay-mode></span></div>
+            <button type="button" class="btn-gc btn-gc-navy w-100 justify-content-center" data-pay>
+              <i class="bi bi-lock-fill"></i> Pay securely with PayU
+            </button>
+            <p class="small mt-2 mb-3" role="status" aria-live="polite" data-pay-status></p>
+            <div class="gc-payu-badge">
+              <i class="bi bi-shield-lock-fill"></i>
+              <span>Secured by <strong>PayU</strong> · Cards · UPI · Net banking · Wallets</span>
+            </div>
+            <p class="small text-muted mt-3 mb-0">
+              By paying you agree to our <a href="/terms-and-conditions" target="_blank" rel="noopener">Terms</a>.
+              Trouble paying? <a href="#" data-mailto>Email your booking</a> instead.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import "../../scripts/booking.ts";
+</script>

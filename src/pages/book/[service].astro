@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import BookingForm from "../../components/BookingForm.astro";
+import { planList, formatINR, type Plan } from "../../data/booking";
+
+export function getStaticPaths() {
+  return planList.map((plan) => ({ params: { service: plan.key }, props: { plan } }));
+}
+interface Props {
+  plan: Plan;
+}
+const { plan } = Astro.props;
+---
+
+<Base title={`Book: ${plan.name}`} description={`A ${plan.durationMin}-minute one-to-one call with a GoClever expert: describe your problem, pick a date and time, and pay ${formatINR(plan.fee)} securely via PayU.`}>
+  <Header />
+  <section class="gc-page-hero">
+    <div class="container" data-aos="fade-up">
+      <nav class="gc-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><i class="bi bi-chevron-right"></i><a href="/book">Book an Expert</a><i class="bi bi-chevron-right"></i><span>{plan.short}</span>
+      </nav>
+      <span class="gc-eyebrow gc-eyebrow-light"><i class:list={["bi", plan.icon]}></i> {plan.short}</span>
+      <h1>{plan.name}</h1>
+      <p class="gc-hero-sub">{plan.durationMin} minutes with a senior GoClever expert · {formatINR(plan.fee)} · paid securely via PayU</p>
+    </div>
+  </section>
+  <main id="main" class="gc-book-layout">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-8">
+          <BookingForm plan={plan} />
+        </div>
+        <div class="col-lg-4">
+          <aside class="gc-summary">
+            <h3>{plan.name}</h3>
+            <div class="fee">{formatINR(plan.fee)}</div>
+            <p class="text-muted mb-0">{plan.durationMin}-minute session · credited against your first engagement</p>
+            <ul>{plan.covers.map((c) => <li><i class="bi bi-check2-circle"></i>{c}</li>)}</ul>
+            <div class="gc-payu-badge">
+              <i class="bi bi-shield-lock-fill"></i>
+              <span>Payments are processed by <strong>PayU</strong>. GoClever never sees or stores your card or UPI details.</span>
+            </div>
+            <p class="small text-muted mt-3 mb-0">
+              Prefer to talk first? Email <a href="mailto:office@goclever.in">office@goclever.in</a>.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import "../../scripts/booking.ts";
+</script>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  title?: string;
+  text?: string;
+  href?: string;
+  label?: string;
+}
+const {
+  title = "Would you like to start a project with us?",
+  text = "Tell us where AI, a better app experience or stronger product quality could move your numbers — and we will get back to you.",
+  href = "/contact",
+  label = "Contact us",
+} = Astro.props;
+---
+
+<section id="call-to-action">
+  <div class="container" data-aos="zoom-out">
+    <div class="row">
+      <div class="col-lg-9 text-center text-lg-start">
+        <h3 class="cta-title">{title}</h3>
+        <p class="cta-text">{text}</p>
+      </div>
+      <div class="col-lg-3 cta-btn-container text-center">
+        <a class="cta-btn align-middle" href={href}>{label}</a>
+      </div>
+    </div>
+  </div>
+</section>

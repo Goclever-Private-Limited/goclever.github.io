@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import PageHeader from "../components/PageHeader.astro";
+import TechStrip from "../components/TechStrip.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+
+interface Props {
+  slug: string;
+  icon: string;
+  title: string;
+  tagline: string;
+  intro: string;
+  features: { icon: string; title: string; text: string }[];
+  tech: string[];
+}
+
+const { slug, icon, title, tagline, intro, features, tech } = Astro.props;
+---
+
+<Base title={`${title}`} description={tagline}>
+  <Header />
+  <PageHeader title={title} subtitle={tagline} crumb="Services" />
+  <main id="main">
+    <section id="service-detail" class="feature-grid">
+      <div class="container" data-aos="fade-up">
+        <div class="row justify-content-center">
+          <div class="col-lg-2 d-none d-lg-block text-center">
+            <div class="detail-icon"><i class:list={["bi", icon]}></i></div>
+          </div>
+          <div class="col-lg-10">
+            <p class="detail-intro">{intro}</p>
+          </div>
+        </div>
+        <div class="row gy-4 mt-1">
+          {features.map((feature, i) => (
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={(i + 1) * 100}>
+              <div class="box h-100">
+                <div class="icon-lg"><i class:list={["bi", feature.icon]}></i></div>
+                <h4>{feature.title}</h4>
+                <p>{feature.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <TechStrip tech={tech} />
+    <CtaBand title={`Need help with ${title.toLowerCase()}?`} text="Tell us what you are trying to achieve and we will come back with a simple, honest plan." />
+  </main>
+  <Footer />
+</Base>

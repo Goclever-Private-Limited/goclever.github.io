@@ -1,0 +1,125 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import PageHeader from "../components/PageHeader.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+
+const programs = [
+  {
+    icon: "bi-mortarboard",
+    title: "Internship program",
+    text: "A 6-month internship where you learn how a software company actually works — development, requirements, testing and delivery — while working on real projects.",
+  },
+  {
+    icon: "bi-code-square",
+    title: "Project-based training",
+    text: "AI, web, app and QA engineering tracks where you learn by building working software, not by watching slides.",
+  },
+  {
+    icon: "bi-building",
+    title: "For institutes & academies",
+    text: "Practical workshops for academies and institutions that want their students to build and ship real digital projects.",
+  },
+];
+
+const steps = [
+  { number: "1", label: "Apply", text: "Send us an email telling us who you are and which program interests you." },
+  { number: "2", label: "Short conversation", text: "A short technical conversation so we can place you in the right track." },
+  { number: "3", label: "Train on real projects", text: "Learn on live project work with mentoring from our engineers." },
+  { number: "4", label: "Certificate & next steps", text: "An experience certificate at the end — and the best performers are offered roles." },
+];
+---
+
+<style is:global>
+  .statement {
+    position: relative;
+    height: 100%;
+    padding: 40px 36px 36px;
+    background: #fff;
+    border-top: 4px solid #50d8af;
+    box-shadow: 10px 10px 15px rgba(73, 78, 92, 0.1);
+  }
+  .statement-number {
+    position: absolute;
+    top: 14px;
+    right: 24px;
+    font-family: Montserrat, sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: #50d8af;
+    opacity: 0.25;
+  }
+  .statement h3 {
+    margin-bottom: 16px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0c2e8a;
+  }
+  .statement p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 26px;
+  }
+</style>
+
+<Base
+  title={`Academy — Training & Internships`}
+  description="Six-month internships and project-based tracks in AI, full-stack and QA engineering — learn by building real software with mentoring from our engineers."
+>
+  <Header />
+  <PageHeader
+    title="Go Clever Academy"
+    subtitle="Training programs and internship opportunities for students and freshers"
+  />
+  <main id="main">
+    <section id="academy-programs" class="feature-grid">
+      <div class="container" data-aos="fade-up">
+        <div class="section-header">
+          <h2>Programs we offer</h2>
+          <p>Currently we offer the following programs for students</p>
+        </div>
+        <div class="row gy-4">
+          {programs.map((program, i) => (
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={(i + 1) * 100}>
+              <div class="box h-100">
+                <div class="icon-lg"><i class:list={["bi", program.icon]}></i></div>
+                <h4>{program.title}</h4>
+                <p>{program.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="academy-steps" style="background:#f7faf9">
+      <div class="container" data-aos="fade-up">
+        <div class="section-header">
+          <h2>How it works</h2>
+        </div>
+        <div class="row gy-4">
+          {steps.map((step, i) => (
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={(i + 1) * 100}>
+              <div class="statement h-100">
+                <span class="statement-number" aria-hidden="true">{step.number}</span>
+                <h3>{step.label}</h3>
+                <p>{step.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CtaBand
+      title="Want to join the next batch?"
+      text={`Send us an email at ${site.email} with your details and the program you are interested in — we will be happy to respond.`}
+      href={`mailto:${site.email}?subject=Academy enquiry`}
+      label="Email us"
+    />
+  </main>
+  <Footer />
+</Base>

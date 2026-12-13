@@ -1,0 +1,258 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Faq from "../components/blocks/Faq.astro";
+import BookCta from "../components/BookCta.astro";
+import { aiIntegration, consumerExperience, productConsulting, pageHref } from "../data/content";
+import { departments, industryAdopters, ontologyProducts, ADOPTION_NOTE } from "../data/content/ai-integration";
+import { plans, formatINR } from "../data/booking";
+import { articles } from "../data/insights";
+import { aboutPoints } from "../data/site";
+
+const stack = ["Claude", "GPT", "Gemini", "Llama", "Mistral", "Qwen", "Cohere", "Sarvam", "LangGraph", "CrewAI", "MCP", "LlamaIndex", "vLLM", "Neo4j", "Protégé", "Qdrant", "pgvector", "Langfuse", "Amazon Bedrock", "Azure AI Foundry", "Vertex AI"];
+
+const verticalCards = [
+  {
+    section: aiIntegration,
+    tag: "Flagship",
+    points: ["Knowledge Book for your organisation", "Enterprise ontology & knowledge graphs", "Agent teams for every department", "Open-source harness + mainstream models"],
+  },
+  {
+    section: consumerExperience,
+    points: ["UX research & experience audit", "Performance & crash reduction", "Onboarding, checkout & retention", "AI features customers value"],
+  },
+  {
+    section: productConsulting,
+    points: ["End-to-end QA testing", "Full user-journey quality report", "Automation, performance & security", "AI feature evaluation & red teaming"],
+  },
+];
+
+const stackBlocks = aiIntegration.pages.filter((p) => ["knowledge-book", "ontology", "agent-teams", "harness", "models", "governance"].includes(p.slug));
+
+const homeFaq = [
+  { q: "What does an AI integration partner actually do?", a: "We connect AI to how your organisation really works: organising your knowledge, modelling your business in an ontology, building agents that use your systems safely, and training your people — then measuring the value." },
+  { q: "Which AI models and tools do you use?", a: "We are model-agnostic: Anthropic Claude, OpenAI GPT, Google Gemini, Meta Llama, Mistral, Qwen, Cohere and Indic models, on open-source harnesses such as LangGraph, MCP, LlamaIndex and vLLM — chosen per use case." },
+  { q: "Can AI run inside our own cloud or data centre?", a: "Yes. We deploy in your AWS, Azure or Google Cloud tenancy, or self-host open-weight models on-premises when data must not leave your environment." },
+  { q: "How quickly will we see results?", a: "Most clients have a Knowledge Book live and a first agent team in shadow mode within 60 days, and in production with KPIs within 90 days." },
+  { q: "Do you also improve our existing apps and test them?", a: "Yes. Our Consumer App Experience and Product Quality Consultancy practices improve and independently test your existing web and mobile products." },
+];
+---
+
+<Base>
+  <Header />
+
+  <section class="gc-home-hero">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-7" data-aos="fade-up">
+          <span class="gc-eyebrow gc-eyebrow-light"><i class="bi bi-stars"></i> AI Integration Partner for Enterprises</span>
+          <h1>Put AI to work across <span>every team</span> — on your knowledge, your tools, your terms.</h1>
+          <p class="gc-hero-sub">
+            GoClever organises your company knowledge into a governed Knowledge Book, models your business in an enterprise
+            ontology and deploys AI agent teams for every department, employee and leader — built on open-source harnesses and
+            the mainstream models you trust.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn-gc" href="/book/ai-integration"><i class="bi bi-calendar2-check"></i> Book an AI strategy session</a>
+            <a class="btn-gc btn-gc-outline-light" href="/ai-integration">Explore AI integration</a>
+          </div>
+          <div class="gc-hero-badges">
+            <span><i class="bi bi-shield-check"></i> Secure & governed</span>
+            <span><i class="bi bi-unlock"></i> No vendor lock-in</span>
+            <span><i class="bi bi-geo-alt"></i> India-based team, global stack</span>
+          </div>
+        </div>
+        <div class="col-lg-5" data-aos="fade-left" data-aos-delay="150">
+          <div class="gc-console" aria-label="Illustration of a GoClever agent team dashboard">
+            <div class="gc-console-bar"><span></span><span></span><span></span><strong>GoClever Agent Team · Operations</strong></div>
+            <div class="gc-agent-row"><i class="bi bi-journal-bookmark"></i><div><strong>Knowledge Book</strong><small>2,140 verified articles · 38 sources</small></div><span class="gc-status live">Live</span></div>
+            <div class="gc-agent-row"><i class="bi bi-headset"></i><div><strong>Support resolution agent</strong><small>Answered with citations · hand-off ready</small></div><span class="gc-status live">Live</span></div>
+            <div class="gc-agent-row"><i class="bi bi-calculator"></i><div><strong>Invoice matching agent</strong><small>3 exceptions awaiting approver</small></div><span class="gc-status review">Review</span></div>
+            <div class="gc-agent-row"><i class="bi bi-bar-chart-line"></i><div><strong>Leadership brief agent</strong><small>Monday 8:00 · KPIs + risks</small></div><span class="gc-status live">Scheduled</span></div>
+            <div class="gc-console-foot"><span><i class="bi bi-bezier2"></i> Ontology v3 · 64 entities</span><span><i class="bi bi-shield-lock"></i> All actions audited</span></div>
+          </div>
+          <p class="small text-center mt-2 mb-0" style="color:#9fb0d6">Illustrative example of a GoClever agent team</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gc-marquee" aria-label="Models and open-source tools we work with">
+    <p class="gc-marquee-label">Built with the models and open-source stack enterprises trust</p>
+    <div class="gc-marquee-track">
+      {[...stack, ...stack].map((s, i) => <span aria-hidden={i >= stack.length ? "true" : undefined}>{s}</span>)}
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="gc-section">
+      <div class="container">
+        <div class="gc-section-head" data-aos="fade-up">
+          <span class="gc-eyebrow">Three ways we help</span>
+          <h2 class="gc-h2">One partner for AI, experience and quality</h2>
+          <p>Start with the outcome you need most — every practice shares the same engineering team and standards.</p>
+        </div>
+        <div class="row gy-4">
+          {verticalCards.map(({ section, tag, points }, i) => {
+            const plan = plans[section.booking!];
+            return (
+              <div class="col-lg-4" data-aos="fade-up" data-aos-delay={i * 100}>
+                <div class:list={["gc-vertical", { featured: i === 0 }]}>
+                  {tag && <span class="gc-tag">{tag}</span>}
+                  <div class="gc-card-icon"><i class:list={["bi", section.icon]}></i></div>
+                  <h3>{section.name}</h3>
+                  <p>{section.tagline}.</p>
+                  <ul>{points.map((p) => <li><i class="bi bi-check2-circle"></i>{p}</li>)}</ul>
+                  <div class="actions">
+                    <a class="btn-gc" href={`/${section.slug}`}>Explore <i class="bi bi-arrow-right"></i></a>
+                    <a class:list={["btn-gc", i === 0 ? "btn-gc-outline-light" : "btn-gc-outline"]} href={`/book/${plan.key}`}>Book · {formatINR(plan.fee)}</a>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="gc-section gc-tint">
+      <div class="container">
+        <div class="gc-section-head" data-aos="fade-up">
+          <span class="gc-eyebrow">The GoClever AI integration stack</span>
+          <h2 class="gc-h2">From scattered knowledge to agents that do real work</h2>
+          <p>We implement each layer with our internal tooling on open-source foundations — and hand it over for you to own.</p>
+        </div>
+        <div class="row gy-4">
+          {stackBlocks.map((p, i) => (
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={(i % 3) * 80}>
+              <a class="gc-card-link" href={pageHref(aiIntegration, p)}>
+                <div class="gc-card h-100">
+                  <div class="gc-card-icon"><i class:list={["bi", p.icon]}></i></div>
+                  <h3>{p.menuLabel}</h3>
+                  <p>{p.summary}</p>
+                  <span class="gc-more">Learn more <i class="bi bi-arrow-right"></i></span>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="gc-section">
+      <div class="container">
+        <div class="d-lg-flex justify-content-between align-items-end mb-4" data-aos="fade-up">
+          <div class="gc-section-head mb-3 mb-lg-0">
+            <span class="gc-eyebrow">Agent teams</span>
+            <h2 class="gc-h2">AI agents for every department, employee and leader</h2>
+            <p>Playbooks with connected sources, KPIs and human checkpoints — tailored to your processes.</p>
+          </div>
+          <a class="btn-gc btn-gc-outline" href="/ai-integration/departments">All 12 playbooks <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row gy-3">
+          {departments.map((d, i) => (
+            <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={(i % 4) * 60}>
+              <a class="gc-related" href={`/ai-integration/departments#${d.id}`}>
+                <i class:list={["bi", d.icon]}></i>
+                <span><strong>{d.name}</strong><small>{d.agents.map((a) => a.name).slice(0, 2).join(" · ")}</small></span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="gc-stats">
+      <div class="container">
+        <div class="row gy-4 text-center">
+          {aboutPoints.map((p) => {
+            const [value, ...rest] = p.split(" ");
+            return (
+              <div class="col-6 col-lg-3">
+                <div class="gc-stat-value">{value}</div>
+                <div class="gc-stat-label">{rest.join(" ")}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="gc-section gc-tint">
+      <div class="container">
+        <div class="d-lg-flex justify-content-between align-items-end mb-4" data-aos="fade-up">
+          <div class="gc-section-head mb-3 mb-lg-0">
+            <span class="gc-eyebrow">Industry adoption</span>
+            <h2 class="gc-h2">What the biggest names are doing with AI</h2>
+            <p>Knowledge, context and governance — the patterns behind successful programmes at global leaders.</p>
+          </div>
+          <a class="btn-gc btn-gc-outline" href="/ai-integration/industry-adoption">See all {industryAdopters.length} <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row gy-4">
+          {industryAdopters.slice(0, 6).map((c, i) => (
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={(i % 3) * 80}>
+              <article class="gc-company h-100">
+                <header>
+                  <span class="gc-company-mark" aria-hidden="true">{c.name.slice(0, 1)}</span>
+                  <div><h3>{c.name}</h3><span class="gc-company-sector">{c.sector}</span></div>
+                </header>
+                <p>{c.initiative}</p>
+                <p class="gc-company-lesson"><i class="bi bi-lightbulb"></i> {c.lesson}</p>
+              </article>
+            </div>
+          ))}
+        </div>
+        <p class="gc-note mt-4"><i class="bi bi-info-circle"></i> {ADOPTION_NOTE}</p>
+      </div>
+    </section>
+
+    <section class="gc-section">
+      <div class="container">
+        <div class="d-lg-flex justify-content-between align-items-end mb-4" data-aos="fade-up">
+          <div class="gc-section-head mb-3 mb-lg-0">
+            <span class="gc-eyebrow">Ontology & knowledge graphs</span>
+            <h2 class="gc-h2">Top ontology products we implement</h2>
+            <p>We select the platform that fits your stack, scale and budget — commercial or open source.</p>
+          </div>
+          <a class="btn-gc btn-gc-outline" href="/ai-integration/ontology#products">Full comparison ({ontologyProducts.length}) <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="table-responsive gc-table-wrap" data-aos="fade-up">
+          <table class="table gc-table align-middle">
+            <thead><tr><th>Product</th><th>Vendor</th><th>Type</th><th>Licence</th></tr></thead>
+            <tbody>
+              {ontologyProducts.slice(0, 8).map((r) => (
+                <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td>{r[4]}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="gc-section gc-tint">
+      <div class="container">
+        <div class="gc-section-head" data-aos="fade-up">
+          <span class="gc-eyebrow">Insights</span>
+          <h2 class="gc-h2">Latest from our practitioners</h2>
+        </div>
+        <div class="row gy-4">
+          {articles.slice(0, 3).map((a) => (
+            <div class="col-lg-4">
+              <a class="gc-article-card" href={`/blog/${a.slug}`}>
+                <div class="gc-card-icon"><i class:list={["bi", a.icon]}></i></div>
+                <div class="gc-article-meta"><span>{a.category}</span><span>{a.readMinutes} min read</span></div>
+                <h3>{a.title}</h3>
+                <p class="mb-0">{a.summary}</p>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Faq items={homeFaq} />
+    <BookCta title="Ready to make AI work for your organisation?" text="Book a 60-minute AI strategy session. We will map your highest-value opportunities and a practical 90-day plan." booking="ai-integration" />
+  </main>
+  <Footer />
+</Base>

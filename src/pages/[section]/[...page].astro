@@ -1,0 +1,123 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Blocks from "../../components/blocks/Blocks.astro";
+import BookCta from "../../components/BookCta.astro";
+import { sections, pageHref } from "../../data/content";
+import type { Page, Section } from "../../data/content/types";
+import { plans, formatINR } from "../../data/booking";
+
+export function getStaticPaths() {
+  return sections.flatMap((section) =>
+    section.pages.map((page) => ({
+      params: { section: section.slug, page: page.slug || undefined },
+      props: { section, page },
+    })),
+  );
+}
+
+interface Props {
+  section: Section;
+  page: Page;
+}
+const { section, page } = Astro.props;
+const isOverview = page.slug === "";
+const plan = section.booking ? plans[section.booking] : undefined;
+const hasCta = page.blocks.some((b) => b.type === "cta");
+const currentHref = pageHref(section, page);
+const siblings = section.pages.filter((p) => p !== page);
+// Meta description: page summary plus the practice tagline, unless the tagline would echo the page title.
+const description = section.tagline.toLowerCase().includes(page.title.toLowerCase())
+  ? page.summary
+  : `${page.summary} ${section.tagline}.`;
+---
+
+<Base title={page.title} description={description}>
+  <Header />
+  <section class="gc-page-hero">
+    <div class="container" data-aos="fade-up">
+      <nav class="gc-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        {isOverview ? <span>{section.name}</span> : <a href={`/${section.slug}`}>{section.name}</a>}
+        {!isOverview && (
+          <>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            <span>{page.menuLabel}</span>
+          </>
+        )}
+      </nav>
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-8">
+          <span class="gc-eyebrow gc-eyebrow-light"><i class:list={["bi", page.icon]}></i> {section.name}</span>
+          <h1>{page.title}</h1>
+          <p class="gc-hero-sub">{page.headline}</p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            {plan && (
+              <a class="btn-gc" href={`/book/${plan.key}`}><i class="bi bi-calendar2-check"></i> Book a session</a>
+            )}
+            <a class="btn-gc btn-gc-outline-light" href="/contact">Talk to us</a>
+          </div>
+        </div>
+        {plan && (
+          <div class="col-lg-4">
+            <div class="gc-hero-card">
+              <span class="gc-hero-card-label">Expert session</span>
+              <strong>{plan.name}</strong>
+              <span class="gc-hero-card-meta"><i class="bi bi-clock"></i> {plan.durationMin} min · {formatINR(plan.fee)} per session</span>
+              <ul>{plan.covers.slice(0, 3).map((c) => <li><i class="bi bi-check2"></i>{c}</li>)}</ul>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <nav class="gc-subnav" aria-label={`${section.name} pages`}>
+    <div class="container">
+      <ul>
+        {section.pages.map((p) => {
+          const href = pageHref(section, p);
+          return (
+            <li>
+              <a href={href} class:list={[{ active: href === currentHref }]} aria-current={href === currentHref ? "page" : undefined}>
+                <i class:list={["bi", p.icon]}></i> {p.menuLabel}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <Blocks blocks={page.blocks} booking={section.booking} />
+
+    {!isOverview && (
+      <section class="gc-section gc-tint">
+        <div class="container" data-aos="fade-up">
+          <div class="gc-section-head">
+            <h2 class="gc-h2">More in {section.name}</h2>
+          </div>
+          <div class="row gy-3">
+            {siblings.slice(0, 6).map((p) => (
+              <div class="col-lg-4 col-md-6">
+                <a class="gc-related" href={pageHref(section, p)}>
+                  <i class:list={["bi", p.icon]}></i>
+                  <span>
+                    <strong>{p.menuLabel}</strong>
+                    <small>{p.summary}</small>
+                  </span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {!hasCta && <BookCta booking={section.booking} />}
+  </main>
+  <Footer />
+</Base>

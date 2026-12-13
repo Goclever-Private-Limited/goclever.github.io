@@ -1,0 +1,28 @@
+---
+import { aboutPoints } from "../data/site";
+import { verticals } from "../data/content";
+---
+
+<section id="about">
+  <div class="container" data-aos="fade-up">
+    <div class="row">
+      <div class="col-lg-6 about-img">
+        <img src="/assets/img/about-img-new.webp" alt="GoClever team at work" loading="lazy" />
+      </div>
+      <div class="col-lg-6 content">
+        <h2>AI, experience and quality under one roof</h2>
+        <h3>We help organisations put AI to work across every team, improve the apps their customers use, and prove product quality end to end.</h3>
+        <ul class="mb-4">
+          {verticals.map((v) => (
+            <li><i class:list={["bi", v.icon]}></i><a href={`/${v.slug}`}><strong>{v.name}</strong></a> — {v.tagline}.</li>
+          ))}
+        </ul>
+        <ul>
+          {aboutPoints.map((point) => (
+            <li><i class="bi bi-check-circle"></i>{point}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
