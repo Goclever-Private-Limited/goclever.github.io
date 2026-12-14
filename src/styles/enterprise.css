@@ -61,7 +61,7 @@ a:active {
   font-size: 13px;
   font-weight: 600;
   color: var(--gc-navy);
-  font-family: "Raleway Variable",Raleway,sans-serif;
+  font-family: "Raleway Variable","Raleway Fallback",sans-serif;
 }
 .topbar-tag i {
   color: var(--gc-mint);
@@ -135,7 +135,7 @@ a:active {
   background: var(--gc-mint);
   border: 2px solid var(--gc-mint);
   color: var(--gc-ink);
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-weight: 700;
   font-size: 15px;
   transition: 0.25s;
@@ -187,7 +187,7 @@ a:active {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: "Raleway Variable",Raleway,sans-serif;
+  font-family: "Raleway Variable","Raleway Fallback",sans-serif;
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.08em;
@@ -200,7 +200,7 @@ a:active {
   color: var(--gc-mint);
 }
 .gc-h2 {
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-weight: 700;
   color: var(--gc-navy);
   font-size: clamp(24px, 3vw, 34px);
@@ -371,7 +371,7 @@ a:active {
   position: relative;
 }
 .gc-step-num {
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-weight: 800;
   font-size: 30px;
   color: var(--gc-mint-text);
@@ -406,7 +406,7 @@ a:active {
   color: #fff;
 }
 .gc-stat-value {
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-size: clamp(30px, 4vw, 44px);
   font-weight: 800;
   color: var(--gc-mint);
@@ -429,7 +429,7 @@ a:active {
 .gc-table thead th {
   background: var(--gc-navy);
   color: #fff;
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-weight: 700;
   font-size: 13px;
   text-transform: uppercase;
@@ -477,7 +477,7 @@ a:active {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-weight: 800;
   font-size: 20px;
   color: #fff;
@@ -662,7 +662,7 @@ a:active {
   text-align: center;
 }
 .gc-quote p {
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-size: clamp(20px, 2.4vw, 26px);
   color: var(--gc-ink);
   font-weight: 700;
@@ -1021,7 +1021,7 @@ a:active {
   animation: gc-scroll 45s linear infinite;
 }
 .gc-marquee-track span {
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-weight: 700;
   color: #667189;
   font-size: 17px;
@@ -1128,7 +1128,7 @@ a:active {
   margin: 0 0 24px;
 }
 .gc-form-card legend {
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: var(--gc-navy);
@@ -1222,7 +1222,7 @@ a:active {
   color: var(--gc-ink);
 }
 .gc-summary .fee {
-  font-family: "Montserrat Variable",Montserrat,sans-serif;
+  font-family: "Montserrat Variable","Montserrat Fallback",sans-serif;
   font-size: 34px;
   font-weight: 800;
   color: var(--gc-navy);

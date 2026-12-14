@@ -77,7 +77,7 @@ for (const route of ["/", "/ai-integration", "/portfolio", "/book/ai-integration
     const bar = page.locator("#topbar");
     await expect(bar.locator('a[href="mailto:office@goclever.in"]')).toHaveCount(1);
     await expect(bar.locator('a[href^="tel:+91"]')).toHaveCount(1);
-    const wa = bar.locator('a[href^="https://wa.me/917974898781"]');
+    const wa = bar.locator('a[href^="https://wa.me/917000872216"]');
     await expect(wa).toBeVisible();
     await expect(wa).toHaveAttribute("rel", /noopener/);
   });
@@ -85,6 +85,6 @@ for (const route of ["/", "/ai-integration", "/portfolio", "/book/ai-integration
 
 test("WhatsApp link is visible in the top bar on mobile @mobile", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('#topbar a[href^="https://wa.me/917974898781"]')).toBeVisible();
+  await expect(page.locator('#topbar a[href^="https://wa.me/917000872216"]')).toBeVisible();
   await expect(page.locator('#topbar a[href^="tel:"]')).toBeVisible();
 });

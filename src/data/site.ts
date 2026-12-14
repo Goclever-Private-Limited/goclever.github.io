@@ -15,10 +15,10 @@ export const site = {
   email: "office@goclever.in",
   phone: "+91 2079685672",
   phoneHref: "+912079685672",
-  whatsapp: "+91 79748 98781",
+  whatsapp: "+91-7000872216",
   /** wa.me deep link (digits only) with a prefilled greeting. */
-  whatsappHref: `https://wa.me/917974898781?text=${encodeURIComponent("Hi GoClever, I would like to talk to an expert.")}`,
-  address: "401 Pancard Road, Haveli, S No 33/2/71 Silviana Flat, Baner Gaon, Pune - 411045, Maharashtra",
+  whatsappHref: `https://wa.me/917000872216?text=${encodeURIComponent("Hi GoClever, I would like to talk to an expert.")}`,
+  address: "401 Silviana, SpaceX Cowork, S No 33/2/71, Pancard Road, Haveli, Baner, Pune - 411045, Maharashtra",
   mapSrc:
     "https://maps.google.com/maps?q=401%20Pancard%20Road%2C%20Haveli%2C%20S%20No%2033/2/71%20Silviana%20Flat%2C%20Baner%20Gaon%2C%20Pune%20-%20411045%2C%20Maharashtra&z=16&output=embed",
   mapLink: "https://maps.app.goo.gl/QZbsK842rHCDjNjx5",

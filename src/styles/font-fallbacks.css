@@ -1,0 +1,121 @@
+/*
+ * Metric-matched fallbacks for the CDN web fonts (webFonts in src/data/cdn.ts).
+ *
+ * Text first renders in Arial resized to match the web font, so swapping in the real font
+ * (font-display: swap) does not re-wrap the page. Without these the home hero re-wrapped
+ * on load (CLS 0.12 on PageSpeed).
+ *
+ * One face per weight band (400 / 600 / 700 / 800, against Arial or Arial Bold).
+ * size-adjust is the rendered width ratio measured in Chromium on the site's own copy, at
+ * the sizes each family is used (Open Sans body 16-19px, Raleway UI 13-16px, Montserrat
+ * headings 20-58px). Vertical overrides come from each font's hhea table.
+ * Re-measure them if a font or the base copy changes substantially.
+ */
+@font-face {
+  font-family: "Open Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  font-weight: 100 549;
+  size-adjust: 106.50%;
+  ascent-override: 100.36%;
+  descent-override: 27.51%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Open Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 550 649;
+  size-adjust: 100.50%;
+  ascent-override: 106.36%;
+  descent-override: 29.15%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Open Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 650 749;
+  size-adjust: 104.00%;
+  ascent-override: 102.78%;
+  descent-override: 28.17%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Open Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 750 900;
+  size-adjust: 108.30%;
+  ascent-override: 98.70%;
+  descent-override: 27.05%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Raleway Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  font-weight: 100 549;
+  size-adjust: 103.30%;
+  ascent-override: 91.00%;
+  descent-override: 22.65%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Raleway Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 550 649;
+  size-adjust: 100.50%;
+  ascent-override: 93.53%;
+  descent-override: 23.29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Raleway Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 650 749;
+  size-adjust: 100.80%;
+  ascent-override: 93.25%;
+  descent-override: 23.21%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Raleway Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 750 900;
+  size-adjust: 100.60%;
+  ascent-override: 93.44%;
+  descent-override: 23.26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  font-weight: 100 549;
+  size-adjust: 112.80%;
+  ascent-override: 85.81%;
+  descent-override: 22.25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 550 649;
+  size-adjust: 108.20%;
+  ascent-override: 89.46%;
+  descent-override: 23.20%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 650 749;
+  size-adjust: 110.40%;
+  ascent-override: 87.68%;
+  descent-override: 22.73%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 750 900;
+  size-adjust: 113.00%;
+  ascent-override: 85.67%;
+  descent-override: 22.21%;
+  line-gap-override: 0%;
+}

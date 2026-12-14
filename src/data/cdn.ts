@@ -24,13 +24,55 @@ const npm = (path: string, sha384: string): CdnAsset => ({
 
 /** Stylesheets every page needs, in cascade order (site CSS is loaded after these). */
 export const globalStyles: CdnAsset[] = [
-  npm("@fontsource-variable/open-sans@5.3.1/wght.css", "gtn5ODU7MqEpwgWHXhhiA1sc/jGmvvt15GXX5BlSr3uxJU/rld2PxQfZlqt1LBZe"),
-  npm("@fontsource-variable/open-sans@5.3.1/wght-italic.css", "gIG7s/eR+OYmGUtzDEo1FUy21BIcxa1zrDQRD7fnaYrLfFnNexcTydO9gB033b9b"),
-  npm("@fontsource-variable/raleway@5.3.1/wght.css", "To50rBKI9fv4VAmSed/lC85/jvUPHKoY5vwGF+2FmFOsGfPIPjZQ5fFhucGzKryX"),
-  npm("@fontsource-variable/montserrat@5.3.1/wght.css", "8jDOv+ApqxPcTcTiickyn3l0lr/mHWtyOHCPEt1u4BpmwMPabmeiJ4CzYRHuAb4w"),
   npm("bootstrap@5.3.9/dist/css/bootstrap.min.css", "yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"),
   npm("aos@2.3.4/dist/aos.css", "/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9"),
 ];
+
+/*
+ * Web fonts: Fontsource variable fonts (https://fontsource.org) from jsDelivr.
+ * The @font-face rules are written inline in Base.astro rather than loading Fontsource's
+ * stylesheets, which saves four render-blocking requests and lets the main files be
+ * preloaded. Only the latin and latin-ext subsets are declared (latin-ext covers ₹).
+ * Metric-matched fallbacks for these families live in src/styles/font-fallbacks.css.
+ */
+const LATIN =
+  "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+const LATIN_EXT =
+  "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
+
+interface WebFont {
+  family: string;
+  pkg: string;
+  version: string;
+  style: "normal" | "italic";
+  weight: string;
+  /** Preload the latin file: used above the fold on every page. */
+  preload: boolean;
+}
+
+const webFonts: WebFont[] = [
+  { family: "Open Sans Variable", pkg: "open-sans", version: "5.3.1", style: "normal", weight: "300 800", preload: true },
+  { family: "Open Sans Variable", pkg: "open-sans", version: "5.3.1", style: "italic", weight: "300 800", preload: false },
+  { family: "Raleway Variable", pkg: "raleway", version: "5.3.1", style: "normal", weight: "100 900", preload: true },
+  { family: "Montserrat Variable", pkg: "montserrat", version: "5.3.1", style: "normal", weight: "100 900", preload: true },
+];
+
+const fontUrl = (f: WebFont, subset: "latin" | "latin-ext") =>
+  `${CDN_ORIGIN}/npm/@fontsource-variable/${f.pkg}@${f.version}/files/${f.pkg}-${subset}-wght-${f.style}.woff2`;
+
+/** Font files to preload on every page. */
+export const fontPreloads: string[] = webFonts.filter((f) => f.preload).map((f) => fontUrl(f, "latin"));
+
+/** @font-face rules for every web font, to inline in the page head. */
+export const fontFaceCss: string = webFonts
+  .flatMap((f) =>
+    ([["latin-ext", LATIN_EXT], ["latin", LATIN]] as const).map(
+      ([subset, range]) =>
+        `@font-face{font-family:"${f.family}";font-style:${f.style};font-display:swap;font-weight:${f.weight};` +
+        `src:url(${fontUrl(f, subset)}) format("woff2-variations");unicode-range:${range}}`,
+    ),
+  )
+  .join("\n");
 
 /** Animate-on-scroll: used on every page, exposes window.AOS. */
 export const aosJs = npm("aos@2.3.4/dist/aos.js", "n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ");
