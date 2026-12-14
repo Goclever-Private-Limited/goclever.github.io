@@ -15,13 +15,13 @@ const serviceLinks = [
   <div class="footer-book">
     <div class="container d-lg-flex align-items-center justify-content-between gap-4">
       <div>
-        <h3>Talk to a GoClever expert</h3>
+        <h2>Talk to a GoClever expert</h2>
         <p class="mb-lg-0">Share your problem, pick a time and pay securely with PayU. You will get a calendar invite within one business day.</p>
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <a class="btn-gc" href="/book/ai-integration"><i class="bi bi-stars"></i> AI Integration</a>
-        <a class="btn-gc btn-gc-outline-light" href="/book/consumer-experience">Consumer Apps</a>
-        <a class="btn-gc btn-gc-outline-light" href="/book/product-consulting">QA & Consulting</a>
+        <a class="btn-gc" href="/book/ai-integration" aria-label="Book an AI Integration session"><i class="bi bi-stars"></i> AI Integration</a>
+        <a class="btn-gc btn-gc-outline-light" href="/book/consumer-experience" aria-label="Book a Consumer Apps session">Consumer Apps</a>
+        <a class="btn-gc btn-gc-outline-light" href="/book/product-consulting" aria-label="Book a QA & Consulting session">QA & Consulting</a>
       </div>
     </div>
   </div>
@@ -29,24 +29,24 @@ const serviceLinks = [
     <div class="container">
       <div class="row gy-4">
         <div class="col-lg-3 col-md-6">
-          <h5>Go<span>Clever</span></h5>
+          <div class="footer-title footer-brand">Go<span>Clever</span></div>
           <p class="footer-about">{site.footerAbout}</p>
           <p class="mb-0 small">CIN: {site.cin}</p>
         </div>
         <div class="col-lg-3 col-md-6">
-          <h5>AI Integration</h5>
+          <h3 class="footer-title">AI Integration</h3>
           <ul class="footer-links">
             {aiLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
           </ul>
         </div>
         <div class="col-lg-2 col-md-6">
-          <h5>Services</h5>
+          <h3 class="footer-title">Services</h3>
           <ul class="footer-links">
             {serviceLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
           </ul>
         </div>
         <div class="col-lg-2 col-md-6">
-          <h5>Company</h5>
+          <h3 class="footer-title">Company</h3>
           <ul class="footer-links">
             {companyLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
             <li><a href="/industries">Industries</a></li>
@@ -55,7 +55,7 @@ const serviceLinks = [
           </ul>
         </div>
         <div class="col-lg-2 col-md-12">
-          <h5>Get in touch</h5>
+          <h3 class="footer-title">Get in touch</h3>
           <p class="mb-2">{site.address}</p>
           <p class="mb-1"><a href={`mailto:${site.email}`}>{site.email}</a></p>
           <p class="mb-1"><a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>

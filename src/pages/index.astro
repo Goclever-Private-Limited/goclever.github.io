@@ -45,7 +45,7 @@ const homeFaq = [
   <section class="gc-home-hero">
     <div class="container">
       <div class="row align-items-center gy-5">
-        <div class="col-lg-7" data-aos="fade-up">
+        <div class="col-lg-7">
           <span class="gc-eyebrow gc-eyebrow-light"><i class="bi bi-stars"></i> AI Integration Partner for Enterprises</span>
           <h1>Put AI to work across <span>every team</span> — on your knowledge, your tools, your terms.</h1>
           <p class="gc-hero-sub">
@@ -63,7 +63,7 @@ const homeFaq = [
             <span><i class="bi bi-geo-alt"></i> India-based team, global stack</span>
           </div>
         </div>
-        <div class="col-lg-5" data-aos="fade-left" data-aos-delay="150">
+        <div class="col-lg-5">
           <div class="gc-console" aria-label="Illustration of a GoClever agent team dashboard">
             <div class="gc-console-bar"><span></span><span></span><span></span><strong>GoClever Agent Team · Operations</strong></div>
             <div class="gc-agent-row"><i class="bi bi-journal-bookmark"></i><div><strong>Knowledge Book</strong><small>2,140 verified articles · 38 sources</small></div><span class="gc-status live">Live</span></div>
@@ -105,7 +105,7 @@ const homeFaq = [
                   <p>{section.tagline}.</p>
                   <ul>{points.map((p) => <li><i class="bi bi-check2-circle"></i>{p}</li>)}</ul>
                   <div class="actions">
-                    <a class="btn-gc" href={`/${section.slug}`}>Explore <i class="bi bi-arrow-right"></i></a>
+                    <a class="btn-gc" href={`/${section.slug}`} aria-label={`Explore ${section.name}`}>Explore <i class="bi bi-arrow-right"></i></a>
                     <a class:list={["btn-gc", i === 0 ? "btn-gc-outline-light" : "btn-gc-outline"]} href={`/book/${plan.key}`}>Book · {formatINR(plan.fee)}</a>
                   </div>
                 </div>

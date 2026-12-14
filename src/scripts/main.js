@@ -1,8 +1,7 @@
-import Swiper from "swiper";
-import { Autoplay, EffectFade, Pagination } from "swiper/modules";
 import AOS from "aos";
-import GLightbox from "glightbox";
-import Isotope from "isotope-layout";
+
+// Swiper, Isotope and GLightbox are only used on a few pages, so they are
+// loaded on demand instead of shipping in every page's bundle.
 
 const $ = (selector, all = false) =>
   all ? [...document.querySelectorAll(selector)] : document.querySelector(selector);
@@ -28,8 +27,10 @@ const updateActiveNav = () => {
     link.classList.toggle("active", active);
   });
 };
-window.addEventListener("load", updateActiveNav);
-onScroll(updateActiveNav);
+if (navLinks.length) {
+  window.addEventListener("load", updateActiveNav);
+  onScroll(updateActiveNav);
+}
 
 // Smooth scroll accounting for the fixed header
 const scrollTo = (selector) => {
@@ -39,18 +40,18 @@ const scrollTo = (selector) => {
   window.scrollTo({ top: target.offsetTop - header.offsetHeight, behavior: "smooth" });
 };
 
-// Sticky header
+// Sticky header: pin once the topbar above it has scrolled out of view.
+// An IntersectionObserver avoids reading layout (offsetTop) on startup and on every scroll.
 const header = $("#header");
 if (header) {
-  const headerTop = header.offsetTop;
   const next = header.nextElementSibling;
-  const updateHeader = () => {
-    const stuck = headerTop - window.scrollY <= 0;
+  const setStuck = (stuck) => {
     header.classList.toggle("fixed-top", stuck);
     next?.classList.toggle("scrolled-offset", stuck);
   };
-  window.addEventListener("load", updateHeader);
-  onScroll(updateHeader);
+  const topbar = $("#topbar");
+  if (topbar) new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting)).observe(topbar);
+  else setStuck(true);
 }
 
 // Back to top
@@ -104,38 +105,33 @@ window.addEventListener("load", () => {
   if (window.location.hash && $(window.location.hash)) scrollTo(window.location.hash);
 });
 
-// Sliders
-const autoplay = { delay: 5000, disableOnInteraction: false };
-const pagination = { el: ".swiper-pagination", type: "bullets", clickable: true };
-
-new Swiper(".hero-slider", {
-  modules: [Autoplay, EffectFade],
-  speed: 1000,
-  loop: true,
-  effect: "fade",
-  autoplay,
-});
-
-new Swiper(".clients-slider", {
-  modules: [Autoplay, Pagination],
-  speed: 400,
-  loop: true,
-  autoplay,
-  slidesPerView: "auto",
-  pagination,
-  breakpoints: {
-    320: { slidesPerView: 2, spaceBetween: 20 },
-    480: { slidesPerView: 3, spaceBetween: 20 },
-    640: { slidesPerView: 4, spaceBetween: 20 },
-    992: { slidesPerView: 6, spaceBetween: 20 },
-  },
-});
+// Technology slider
+if ($(".clients-slider")) {
+  Promise.all([import("swiper"), import("swiper/modules")]).then(([{ default: Swiper }, { Autoplay, Pagination }]) => {
+    new Swiper(".clients-slider", {
+      modules: [Autoplay, Pagination],
+      speed: 400,
+      loop: true,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      slidesPerView: "auto",
+      pagination: { el: ".swiper-pagination", type: "bullets", clickable: true },
+      breakpoints: {
+        320: { slidesPerView: 2, spaceBetween: 20 },
+        480: { slidesPerView: 3, spaceBetween: 20 },
+        640: { slidesPerView: 4, spaceBetween: 20 },
+        992: { slidesPerView: 6, spaceBetween: 20 },
+      },
+    });
+  });
+}
 
 // Portfolio filter + lightbox
-window.addEventListener("load", () => {
-  const container = $(".portfolio-container");
-  if (container) {
-    const iso = new Isotope(container, { itemSelector: ".portfolio-item", layoutMode: "fitRows" });
+const portfolioContainer = $(".portfolio-container");
+if (portfolioContainer) {
+  const isotope = import("isotope-layout");
+  window.addEventListener("load", async () => {
+    const { default: Isotope } = await isotope;
+    const iso = new Isotope(portfolioContainer, { itemSelector: ".portfolio-item", layoutMode: "fitRows" });
     const filters = $("#portfolio-flters li", true);
     filters.forEach((filter) => {
       filter.addEventListener("click", (e) => {
@@ -146,10 +142,12 @@ window.addEventListener("load", () => {
         iso.once("arrangeComplete", () => AOS.refresh());
       });
     });
-  }
-});
+  });
+}
 
-GLightbox({ selector: ".portfolio-lightbox" });
+if ($(".portfolio-lightbox")) {
+  import("glightbox").then(({ default: GLightbox }) => GLightbox({ selector: ".portfolio-lightbox" }));
+}
 
 // Contact form: opens the visitor's mail client with the message prefilled
 const form = $("#contact-form");
@@ -165,7 +163,7 @@ if (form) {
   });
 }
 
-// Animate on scroll
-window.addEventListener("load", () => {
-  AOS.init({ duration: 1000, easing: "ease-in-out", once: true, mirror: false });
-});
+// Animate on scroll. Initialised straight away (module scripts run after parsing) so
+// content is not held invisible until every image and third-party script has loaded.
+AOS.init({ duration: 1000, easing: "ease-in-out", once: true, mirror: false });
+window.addEventListener("load", () => AOS.refresh());

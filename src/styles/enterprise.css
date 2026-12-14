@@ -10,9 +10,12 @@
   --gc-mint: #50d8af;
   --gc-mint-dark: #2dc899;
   --gc-mint-soft: #e6faf3;
+  /* Mint for text on light backgrounds: >= 4.5:1 on white and --gc-tint (WCAG AA).
+     The brighter --gc-mint / --gc-mint-dark are for fills, icons and dark backgrounds. */
+  --gc-mint-text: #0f7f5f;
   --gc-tint: #f4f7fc;
   --gc-text: #3b4559;
-  --gc-muted: #6b778c;
+  --gc-muted: #5d6a80;
   --gc-border: #e3e8f2;
   --gc-radius: 14px;
   --gc-shadow: 0 10px 30px rgba(12, 46, 138, 0.08);
@@ -20,6 +23,25 @@
 
 body {
   color: var(--gc-text);
+}
+
+/* Template (style.css) uses mint for the logo, active nav links and footer brand,
+   which is below WCAG AA contrast on white. */
+a {
+  color: var(--gc-mint-text);
+}
+a:hover,
+a:focus,
+a:active {
+  color: var(--gc-navy);
+}
+#header #logo h1 a span,
+.footer-top .footer-brand span,
+.navbar .active,
+.navbar .active:focus,
+.navbar a:hover,
+.navbar li:hover > a {
+  color: var(--gc-mint-text);
 }
 
 /* ---------- Topbar & header ---------- */
@@ -33,13 +55,13 @@ body {
   color: #25d366;
 }
 #topbar .contact-info i a:hover {
-  color: var(--gc-mint-dark);
+  color: var(--gc-mint-text);
 }
 .topbar-tag {
   font-size: 13px;
   font-weight: 600;
   color: var(--gc-navy);
-  font-family: Raleway, sans-serif;
+  font-family: "Raleway Variable",Raleway,sans-serif;
 }
 .topbar-tag i {
   color: var(--gc-mint);
@@ -113,7 +135,7 @@ body {
   background: var(--gc-mint);
   border: 2px solid var(--gc-mint);
   color: var(--gc-ink);
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-weight: 700;
   font-size: 15px;
   transition: 0.25s;
@@ -165,19 +187,20 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: Raleway, sans-serif;
+  font-family: "Raleway Variable",Raleway,sans-serif;
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gc-mint-dark);
+  color: var(--gc-mint-text);
   margin-bottom: 12px;
 }
-.gc-eyebrow-light {
+.gc-eyebrow-light,
+.gc-dark .gc-eyebrow {
   color: var(--gc-mint);
 }
 .gc-h2 {
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-weight: 700;
   color: var(--gc-navy);
   font-size: clamp(24px, 3vw, 34px);
@@ -316,7 +339,7 @@ body {
   margin-top: auto;
   font-weight: 700;
   font-size: 14px;
-  color: var(--gc-mint-dark);
+  color: var(--gc-mint-text);
 }
 .gc-more i {
   transition: 0.2s;
@@ -348,10 +371,10 @@ body {
   position: relative;
 }
 .gc-step-num {
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-weight: 800;
   font-size: 30px;
-  color: var(--gc-mint);
+  color: var(--gc-mint-text);
   display: block;
   margin-bottom: 8px;
 }
@@ -383,7 +406,7 @@ body {
   color: #fff;
 }
 .gc-stat-value {
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-size: clamp(30px, 4vw, 44px);
   font-weight: 800;
   color: var(--gc-mint);
@@ -406,7 +429,7 @@ body {
 .gc-table thead th {
   background: var(--gc-navy);
   color: #fff;
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-weight: 700;
   font-size: 13px;
   text-transform: uppercase;
@@ -454,7 +477,7 @@ body {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-weight: 800;
   font-size: 20px;
   color: #fff;
@@ -567,7 +590,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-weight: 700;
-  color: var(--gc-mint-dark);
+  color: var(--gc-mint-text);
   margin-bottom: 10px;
 }
 .gc-agent-list {
@@ -639,7 +662,7 @@ body {
   text-align: center;
 }
 .gc-quote p {
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-size: clamp(20px, 2.4vw, 26px);
   color: var(--gc-ink);
   font-weight: 700;
@@ -847,7 +870,7 @@ body {
   color: #c9d3ea;
   padding: 34px 0;
 }
-.footer-book h3 {
+.footer-book h2 {
   color: #fff;
   font-size: 22px;
   font-weight: 800;
@@ -998,9 +1021,9 @@ body {
   animation: gc-scroll 45s linear infinite;
 }
 .gc-marquee-track span {
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-weight: 700;
-  color: #8792a8;
+  color: #667189;
   font-size: 17px;
   white-space: nowrap;
 }
@@ -1105,7 +1128,7 @@ body {
   margin: 0 0 24px;
 }
 .gc-form-card legend {
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: var(--gc-navy);
@@ -1199,7 +1222,7 @@ body {
   color: var(--gc-ink);
 }
 .gc-summary .fee {
-  font-family: Montserrat, sans-serif;
+  font-family: "Montserrat Variable",Montserrat,sans-serif;
   font-size: 34px;
   font-weight: 800;
   color: var(--gc-navy);
@@ -1374,4 +1397,32 @@ body {
 }
 #team .member .social a {
   color: #fff;
+}
+
+/* ---------- Template overrides: text on mint fills ----------
+   White on mint (#50d8af) is 1.8:1; dark ink matches .btn-gc and passes AA. */
+#portfolio #portfolio-flters li.filter-active,
+#portfolio #portfolio-flters li:hover,
+#portfolio .portfolio-item .portfolio-info h4,
+#portfolio .portfolio-item .portfolio-info p,
+#portfolio .portfolio-item .portfolio-info .details-link:hover,
+#portfolio .portfolio-item .portfolio-info .preview-link:hover,
+#contact .php-email-form button[type="submit"] {
+  color: var(--gc-ink);
+}
+.service-card .more {
+  color: var(--gc-mint-text);
+}
+.opening .badge-open {
+  color: var(--gc-mint-text);
+}
+.opening .opening-type {
+  color: #666;
+}
+#contact .contact-info h3 {
+  color: var(--gc-muted);
+}
+#portfolio .portfolio-item .portfolio-info .details-link,
+#portfolio .portfolio-item .portfolio-info .preview-link {
+  color: rgba(6, 20, 61, 0.7);
 }

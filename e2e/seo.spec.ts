@@ -37,7 +37,7 @@ test("meta descriptions never repeat the page title or brand tagline", async ({ 
   const home = await (await request.get("/")).text();
   const routes = new Set<string>(["/"]);
   for (const [, href] of home.matchAll(/href="(\/[^"#?]*)"/g)) {
-    if (!/\.(png|ico|svg|webp|webmanifest|css|js|xml)$/.test(href)) routes.add(href.replace(/\/$/, "") || "/");
+    if (!/\.(png|ico|svg|webp|webmanifest|css|js|xml|woff2?)$/.test(href)) routes.add(href.replace(/\/$/, "") || "/");
   }
   for (const extra of ["/book/checkout", "/book/payment-success", "/book/payment-failed"]) routes.add(extra);
   expect(routes.size).toBeGreaterThan(40);

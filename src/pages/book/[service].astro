@@ -17,7 +17,7 @@ const { plan } = Astro.props;
 <Base title={`Book: ${plan.name}`} description={`A ${plan.durationMin}-minute one-to-one call with a GoClever expert: describe your problem, pick a date and time, and pay ${formatINR(plan.fee)} securely via PayU.`}>
   <Header />
   <section class="gc-page-hero">
-    <div class="container" data-aos="fade-up">
+    <div class="container">
       <nav class="gc-crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><i class="bi bi-chevron-right"></i><a href="/book">Book an Expert</a><i class="bi bi-chevron-right"></i><span>{plan.short}</span>
       </nav>

@@ -122,3 +122,6 @@ dist
 test-results/
 playwright-report/
 blob-report/
+
+# Generated at dev/build start by scripts/bootstrap-icons-subset.mjs
+src/styles/generated/
