@@ -1,5 +1,5 @@
 ---
-import "glightbox/dist/css/glightbox.min.css";
+import { glightboxCss } from "../data/cdn";
 import { portfolio } from "../data/site";
 
 const filters = [
@@ -10,6 +10,8 @@ const filters = [
   { label: "Both App + Web", value: ".filter-card" },
 ];
 ---
+
+<link rel="stylesheet" href={glightboxCss.href} integrity={glightboxCss.integrity} crossorigin="anonymous" />
 
 <section id="portfolio" class="portfolio">
   <div class="container" data-aos="fade-up">

@@ -1,8 +1,9 @@
 ---
-import "swiper/css";
-import "swiper/css/pagination";
+import { swiperCss } from "../data/cdn";
 import { technologies } from "../data/site";
 ---
+
+<link rel="stylesheet" href={swiperCss.href} integrity={swiperCss.integrity} crossorigin="anonymous" />
 
 <section id="clients">
   <div class="container" data-aos="fade-up">

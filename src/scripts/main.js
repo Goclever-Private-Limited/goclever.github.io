@@ -1,7 +1,18 @@
-import AOS from "aos";
+import { glightboxJs, isotopeJs, swiperJs } from "../data/cdn";
 
-// Swiper, Isotope and GLightbox are only used on a few pages, so they are
-// loaded on demand instead of shipping in every page's bundle.
+// Third-party libraries come from the CDN (src/data/cdn.ts). AOS is loaded by a
+// deferred <script> in Base.astro; Swiper, Isotope and GLightbox are only used on a
+// few pages, so they are fetched on demand.
+const loadScript = ({ href, integrity }) =>
+  new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = href;
+    script.integrity = integrity;
+    script.crossOrigin = "anonymous";
+    script.addEventListener("load", resolve);
+    script.addEventListener("error", () => reject(new Error(`Failed to load ${href}`)));
+    document.head.append(script);
+  });
 
 const $ = (selector, all = false) =>
   all ? [...document.querySelectorAll(selector)] : document.querySelector(selector);
@@ -107,9 +118,8 @@ window.addEventListener("load", () => {
 
 // Technology slider
 if ($(".clients-slider")) {
-  Promise.all([import("swiper"), import("swiper/modules")]).then(([{ default: Swiper }, { Autoplay, Pagination }]) => {
-    new Swiper(".clients-slider", {
-      modules: [Autoplay, Pagination],
+  loadScript(swiperJs).then(() => {
+    new window.Swiper(".clients-slider", {
       speed: 400,
       loop: true,
       autoplay: { delay: 5000, disableOnInteraction: false },
@@ -122,16 +132,21 @@ if ($(".clients-slider")) {
         992: { slidesPerView: 6, spaceBetween: 20 },
       },
     });
-  });
+  }, console.error);
 }
 
 // Portfolio filter + lightbox
 const portfolioContainer = $(".portfolio-container");
 if (portfolioContainer) {
-  const isotope = import("isotope-layout");
+  const isotope = loadScript(isotopeJs);
   window.addEventListener("load", async () => {
-    const { default: Isotope } = await isotope;
-    const iso = new Isotope(portfolioContainer, { itemSelector: ".portfolio-item", layoutMode: "fitRows" });
+    try {
+      await isotope;
+    } catch (err) {
+      console.error(err);
+      return;
+    }
+    const iso = new window.Isotope(portfolioContainer, { itemSelector: ".portfolio-item", layoutMode: "fitRows" });
     const filters = $("#portfolio-flters li", true);
     filters.forEach((filter) => {
       filter.addEventListener("click", (e) => {
@@ -139,14 +154,14 @@ if (portfolioContainer) {
         filters.forEach((f) => f.classList.remove("filter-active"));
         filter.classList.add("filter-active");
         iso.arrange({ filter: filter.getAttribute("data-filter") });
-        iso.once("arrangeComplete", () => AOS.refresh());
+        iso.once("arrangeComplete", () => window.AOS?.refresh());
       });
     });
   });
 }
 
 if ($(".portfolio-lightbox")) {
-  import("glightbox").then(({ default: GLightbox }) => GLightbox({ selector: ".portfolio-lightbox" }));
+  loadScript(glightboxJs).then(() => window.GLightbox({ selector: ".portfolio-lightbox" }), console.error);
 }
 
 // Contact form: opens the visitor's mail client with the message prefilled
@@ -165,5 +180,10 @@ if (form) {
 
 // Animate on scroll. Initialised straight away (module scripts run after parsing) so
 // content is not held invisible until every image and third-party script has loaded.
-AOS.init({ duration: 1000, easing: "ease-in-out", once: true, mirror: false });
-window.addEventListener("load", () => AOS.refresh());
+if (window.AOS) {
+  window.AOS.init({ duration: 1000, easing: "ease-in-out", once: true, mirror: false });
+  window.addEventListener("load", () => window.AOS.refresh());
+} else {
+  // CDN unreachable: aos.css may still hide [data-aos] content, so reveal it.
+  $("[data-aos]", true).forEach((el) => el.removeAttribute("data-aos"));
+}

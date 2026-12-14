@@ -19,19 +19,11 @@
     "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
-    "@fontsource-variable/montserrat": "^5.3.1",
-    "@fontsource-variable/open-sans": "^5.3.1",
-    "@fontsource-variable/raleway": "^5.3.1",
-    "aos": "^2.3.4",
-    "astro": "^7.4.14",
-    "bootstrap": "^5.3.9",
-    "bootstrap-icons": "^1.13.2",
-    "glightbox": "^3.3.1",
-    "isotope-layout": "^3.0.6",
-    "swiper": "^14.5.0"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
+    "bootstrap-icons": "1.13.2",
     "oxlint": "^1.98.0",
     "subset-font": "^2.10.0"
   }
