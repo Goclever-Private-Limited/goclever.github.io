@@ -51,6 +51,13 @@ test("header exposes the three service verticals and booking menu", async ({ pag
   }
 });
 
+test("shared footer links to both GoClever tool catalogs", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("#footer");
+  await expect(footer.locator('a[href="https://devtools.goclever.in/"]')).toHaveText("Developer tools — devtools.goclever.in");
+  await expect(footer.locator('a[href="https://tools.goclever.in/"]')).toHaveText("Everyday tools — tools.goclever.in");
+});
+
 test("mobile menu opens and shows links @mobile", async ({ page }) => {
   await page.goto("/");
   const toggle = page.locator(".mobile-nav-toggle");
